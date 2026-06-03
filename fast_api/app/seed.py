@@ -2,7 +2,7 @@
 import random
 from sqlalchemy.orm import Session
 from .database import engine, SessionLocal, Base
-from .models import Paper, Bookmark, ReadingNote, ConceptNode, ConceptRelation, DISCIPLINES
+from .models import Paper, User, Bookmark, ReadingNote, ConceptNode, ConceptRelation, PaperRelation, DISCIPLINES, PAPER_RELATION_TYPES
 
 PAPER_DATA = [
     {"title": "Attention Is All You Need", "authors": "Vaswani A., Shazeer N., Parmar N.", "discipline": "Computer Science", "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms.", "keywords": "transformer, attention, NLP, deep learning", "year": 2017, "importance": 5},
@@ -102,16 +102,18 @@ CONCEPT_DATA = {
 
 
 def seed():
+    Base.metadata.drop_all(bind=engine)
     Base.metadata.create_all(bind=engine)
     db: Session = SessionLocal()
 
-    if db.query(Paper).count() > 0:
-        print('Database already seeded, skipping.')
-        db.close()
-        return
+    # Create a test user
+    user = User(username='demo', email='demo@example.com', password_hash='hashed_demo_password')
+    db.add(user)
+    db.flush()
 
     for p in PAPER_DATA:
         db.add(Paper(**p))
+    db.flush()
 
     for discipline, concepts in CONCEPT_DATA.items():
         nodes = []
@@ -127,14 +129,27 @@ def seed():
                     rel_type = random.choice(['prerequisite', 'related', 'derived_from'])
                     db.add(ConceptRelation(source_id=nodes[i].id, target_id=nodes[j].id, relation_type=rel_type))
 
-    db.add(Bookmark(paper_id=1))
-    db.add(Bookmark(paper_id=2))
+    # Create bookmarks for the test user
+    db.add(Bookmark(paper_id=1, user_id=user.id, mastery_level='mastered', progress=100))
+    db.add(Bookmark(paper_id=2, user_id=user.id, mastery_level='reading', progress=40))
     db.add(ReadingNote(paper_id=1, content="Transformer architecture is fundamentally changing NLP and beyond. The self-attention mechanism is elegant and efficient."))
     db.add(ReadingNote(paper_id=2, content="ResNet's skip connections solved the vanishing gradient problem in very deep networks."))
 
+    seeded_username = user.username  # capture before commit expires attributes
+
+    # Create some paper relations
+    paper_relations = [
+        (1, 2, 'citation', 3),
+        (1, 3, 'shared_keywords', 2),
+        (2, 4, 'shared_keywords', 1),
+        (3, 5, 'citation', 2),
+    ]
+    for src, tgt, rel_type, strength in paper_relations:
+        db.add(PaperRelation(source_paper_id=src, target_paper_id=tgt, relation_type=rel_type, strength=strength))
+
     db.commit()
     db.close()
-    print(f'Seeded {len(PAPER_DATA)} papers and {sum(len(c) for c in CONCEPT_DATA.values())} concept nodes.')
+    print(f'Seeded {len(PAPER_DATA)} papers, {sum(len(c) for c in CONCEPT_DATA.values())} concept nodes, and test user "{seeded_username}".')
 
 
 if __name__ == '__main__':
