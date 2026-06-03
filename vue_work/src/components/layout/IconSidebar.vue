@@ -14,17 +14,35 @@
             :class="{ active: isActive }"
             @click="navigate"
           >
-            <el-icon :size="20">
+            <el-badge
+              v-if="item.path === '/' && wsStore.unreadCount > 0"
+              :value="wsStore.unreadCount"
+              :max="99"
+              class="nav-badge"
+            >
+              <el-icon :size="20">
+                <component :is="item.icon" />
+              </el-icon>
+            </el-badge>
+            <el-icon v-else :size="20">
               <component :is="item.icon" />
             </el-icon>
           </div>
         </el-tooltip>
       </router-link>
     </div>
+
+    <!-- Bottom WebSocket status indicator -->
+    <div class="sidebar-footer">
+      <el-tooltip :content="wsStore.connected ? '实时连接已建立' : '未连接'" placement="right">
+        <div class="ws-status-dot" :class="{ connected: wsStore.connected }"></div>
+      </el-tooltip>
+    </div>
   </nav>
 </template>
 
 <script setup>
+import { useWebSocketStore } from '@/stores/websocket'
 import {
   Grid,
   Document,
@@ -34,6 +52,8 @@ import {
   Plus,
   Key,
 } from '@element-plus/icons-vue'
+
+const wsStore = useWebSocketStore()
 
 const navItems = [
   { name: '首页', path: '/', icon: Grid },
@@ -57,6 +77,7 @@ const navItems = [
   align-items: center;
   padding-top: 12px;
   flex-shrink: 0;
+  justify-content: space-between;
 }
 
 .nav-items {
@@ -88,5 +109,26 @@ const navItems = [
   color: var(--accent);
   border-left: 3px solid var(--accent);
   border-radius: 0;
+}
+
+.nav-badge :deep(.el-badge__content) {
+  transform: translate(40%, -40%);
+}
+
+.sidebar-footer {
+  padding-bottom: 16px;
+}
+
+.ws-status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c0c4cc;
+  transition: background 0.3s;
+}
+
+.ws-status-dot.connected {
+  background: var(--accent-light);
+  box-shadow: 0 0 6px rgba(91, 140, 90, 0.5);
 }
 </style>
