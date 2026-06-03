@@ -1,42 +1,61 @@
 <template>
   <div class="paper-form">
-    <h2>{{ isEdit ? '编辑论文' : '提交论文' }}</h2>
-    <el-card style="margin-top: 16px; max-width: 700px;">
-      <el-form ref="formRef" :model="form" :rules="rules" label-width="100px">
-        <el-form-item label="标题" prop="title">
-          <el-input v-model="form.title" placeholder="请输入论文标题" />
-        </el-form-item>
-        <el-form-item label="作者" prop="authors">
-          <el-input v-model="form.authors" placeholder="多个作者用逗号分隔" />
-        </el-form-item>
-        <el-form-item label="学科分类" prop="discipline">
-          <el-select v-model="form.discipline" placeholder="请选择学科">
-            <el-option v-for="d in disciplines" :key="d" :label="d" :value="d" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="发表年份" prop="year">
-          <el-input-number v-model="form.year" :min="1900" :max="2026" />
-        </el-form-item>
-        <el-form-item label="重要程度" prop="importance">
-          <el-rate v-model="form.importance" />
-        </el-form-item>
-        <el-form-item label="关键词" prop="keywords">
-          <el-input v-model="form.keywords" placeholder="多个关键词用逗号分隔" />
-        </el-form-item>
-        <el-form-item label="摘要" prop="abstract">
-          <el-input v-model="form.abstract" type="textarea" :rows="5" placeholder="请输入论文摘要" />
-        </el-form-item>
-        <el-form-item label="链接" prop="link">
-          <el-input v-model="form.link" placeholder="论文链接或DOI" />
-        </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="submit" :loading="submitting">
-            {{ isEdit ? '保存修改' : '提交论文' }}
-          </el-button>
-          <el-button @click="$router.back()">取消</el-button>
-        </el-form-item>
-      </el-form>
-    </el-card>
+    <div class="form-wrapper">
+      <h2 class="form-title">{{ isEdit ? '编辑论文' : '提交论文' }}</h2>
+
+      <el-card shadow="never" class="form-card">
+        <el-form ref="formRef" :model="form" :rules="rules" label-position="top">
+          <el-form-item label="标题" prop="title">
+            <el-input v-model="form.title" placeholder="请输入论文标题" />
+          </el-form-item>
+
+          <el-form-item label="作者" prop="authors">
+            <el-input v-model="form.authors" placeholder="多个作者用逗号分隔" />
+          </el-form-item>
+
+          <el-form-item label="学科分类" prop="discipline">
+            <el-select v-model="form.discipline" placeholder="请选择学科" class="full-width">
+              <el-option v-for="d in disciplines" :key="d" :label="d" :value="d" />
+            </el-select>
+          </el-form-item>
+
+          <el-form-item label="发表年份" prop="year">
+            <el-input-number v-model="form.year" :min="1900" :max="2026" controls-position="right" class="full-width" />
+          </el-form-item>
+
+          <el-form-item label="重要程度">
+            <el-rate v-model="form.importance" show-score text-color="#ff9900" />
+          </el-form-item>
+
+          <el-form-item label="关键词" prop="keywords">
+            <el-input v-model="form.keywords" placeholder="多个关键词用逗号分隔" />
+          </el-form-item>
+
+          <el-form-item label="摘要" prop="abstract">
+            <el-input
+              v-model="form.abstract"
+              type="textarea"
+              :rows="5"
+              placeholder="请输入论文摘要"
+              resize="none"
+            />
+          </el-form-item>
+
+          <el-form-item label="原文链接">
+            <el-input v-model="form.link" placeholder="论文链接或DOI" />
+          </el-form-item>
+
+          <el-form-item>
+            <div class="form-actions">
+              <el-button type="primary" @click="submit" :loading="submitting" size="large">
+                {{ isEdit ? '保存修改' : '提交论文' }}
+              </el-button>
+              <el-button @click="$router.back()" size="large">取消</el-button>
+            </div>
+          </el-form-item>
+        </el-form>
+      </el-card>
+    </div>
   </div>
 </template>
 
@@ -114,5 +133,37 @@ async function submit() {
 </script>
 
 <style scoped>
-.paper-form h2 { margin-bottom: 8px; }
+.paper-form {
+  display: flex;
+  justify-content: center;
+  padding-top: 16px;
+}
+
+.form-wrapper {
+  width: 100%;
+  max-width: 640px;
+}
+
+.form-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+.form-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  padding-top: 8px;
+}
 </style>
