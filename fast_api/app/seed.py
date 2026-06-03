@@ -139,8 +139,8 @@ def seed():
     # Create bookmarks for the test user
     db.add(Bookmark(paper_id=paper_lookup['Attention Is All You Need'], user_id=user.id, mastery_level='mastered', progress=100))
     db.add(Bookmark(paper_id=paper_lookup['Deep Residual Learning for Image Recognition'], user_id=user.id, mastery_level='reading', progress=40))
-    db.add(ReadingNote(paper_id=paper_lookup['Attention Is All You Need'], content="Transformer architecture is fundamentally changing NLP and beyond. The self-attention mechanism is elegant and efficient."))
-    db.add(ReadingNote(paper_id=paper_lookup['Deep Residual Learning for Image Recognition'], content="ResNet's skip connections solved the vanishing gradient problem in very deep networks."))
+    db.add(ReadingNote(paper_id=paper_lookup['Attention Is All You Need'], user_id=user.id, content="Transformer architecture is fundamentally changing NLP and beyond. The self-attention mechanism is elegant and efficient."))
+    db.add(ReadingNote(paper_id=paper_lookup['Deep Residual Learning for Image Recognition'], user_id=user.id, content="ResNet's skip connections solved the vanishing gradient problem in very deep networks."))
 
     seeded_username = user.username  # capture before commit expires attributes
 
