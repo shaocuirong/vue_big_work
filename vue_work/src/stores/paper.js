@@ -8,7 +8,17 @@ export const usePaperStore = defineStore('paper', {
     total: 0,
     page: 1,
     pageSize: 12,
-    filters: { search: '', discipline: '', tag: '', sortBy: 'created_at', sortOrder: 'desc' },
+    filters: {
+      search: '',
+      discipline: '',
+      tag: '',
+      sortBy: 'created_at',
+      sortOrder: 'desc',
+      year_from: null,
+      year_to: null,
+      importance_min: null,
+    },
+    selectedDisciplines: [],
     loading: false,
     error: null,
   }),
@@ -17,8 +27,24 @@ export const usePaperStore = defineStore('paper', {
       this.loading = true
       this.error = null
       try {
-        const params = { page: this.page, page_size: this.pageSize, ...this.filters }
-        Object.keys(params).forEach(k => !params[k] && delete params[k])
+        const params = {
+          page: this.page,
+          page_size: this.pageSize,
+          search: this.filters.search,
+          sort_by: this.filters.sortBy,
+          sort_order: this.filters.sortOrder,
+          year_from: this.filters.year_from,
+          year_to: this.filters.year_to,
+          importance_min: this.filters.importance_min,
+        }
+        if (this.selectedDisciplines.length > 0) {
+          params.discipline = this.selectedDisciplines.join(',')
+        }
+        Object.keys(params).forEach(k => {
+          if (params[k] === '' || params[k] === null || params[k] === undefined) {
+            delete params[k]
+          }
+        })
         const res = await getPapers(params)
         this.papers = res.items
         this.total = res.total
@@ -54,6 +80,10 @@ export const usePaperStore = defineStore('paper', {
     },
     setPage(page) {
       this.page = page
+    },
+    setSelectedDisciplines(disciplines) {
+      this.selectedDisciplines = disciplines
+      this.page = 1
     },
   },
 })
