@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 
 from .database import engine, Base, SessionLocal
-from .routers import papers, stats, knowledge, personal
+from .routers import papers, stats, knowledge, personal, auth, graph
 from .services.ws_manager import manager
 from .services.paper_generator import generate_and_broadcast
 
@@ -37,6 +37,8 @@ app.include_router(papers.router)
 app.include_router(stats.router)
 app.include_router(knowledge.router)
 app.include_router(personal.router)
+app.include_router(auth.router)
+app.include_router(graph.router)
 
 
 @app.websocket('/ws')
