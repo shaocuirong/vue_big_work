@@ -3,27 +3,15 @@
     <!-- Left Filter Panel -->
     <aside class="filter-panel">
       <h3 class="filter-title">筛选条件</h3>
-
-      <!-- Discipline multi-select -->
       <div class="filter-section">
         <label class="filter-section-label">学科分类</label>
         <div class="discipline-list">
-          <el-checkbox
-            v-for="d in disciplines"
-            :key="d.value"
-            :model-value="activeDisciplines"
-            :label="d.value"
-            :value="d.value"
-            @change="onDisciplineChange(d.value)"
-          >
+          <el-checkbox v-for="d in disciplines" :key="d.value" :model-value="activeDisciplines" :label="d.value" :value="d.value" @change="onDisciplineChange(d.value)">
             <span class="discipline-dot" :style="{ background: d.color }"></span>
             {{ d.label }}
-            <span class="discipline-count">({{ d.count }})</span>
           </el-checkbox>
         </div>
       </div>
-
-      <!-- Year Range -->
       <div class="filter-section">
         <label class="filter-section-label">年份范围</label>
         <div class="year-row">
@@ -32,128 +20,68 @@
           <el-input-number v-model="filterYearTo" :min="1900" :max="2026" placeholder="结束" size="small" controls-position="right" class="year-input" />
         </div>
       </div>
-
-      <!-- Connection Types -->
       <div class="filter-section">
         <label class="filter-section-label">关联类型</label>
         <div class="relation-list">
-          <el-checkbox
-            v-for="r in relationTypes"
-            :key="r.value"
-            :model-value="activeRelations"
-            :label="r.value"
-            :value="r.value"
-            @change="onRelationChange(r.value)"
-          >
+          <el-checkbox v-for="r in relationTypes" :key="r.value" :model-value="activeRelations" :label="r.value" :value="r.value" @change="onRelationChange(r.value)">
             <span class="relation-preview" :class="r.cssClass"></span>
             {{ r.label }}
           </el-checkbox>
         </div>
       </div>
-
-      <!-- Importance Min -->
       <div class="filter-section">
         <label class="filter-section-label">重要程度 ≥ {{ filterImportance }} 星</label>
-        <el-slider
-          v-model="filterImportance"
-          :min="0"
-          :max="5"
-          :step="1"
-          show-stops
-          :marks="importanceMarks"
-        />
+        <el-slider v-model="filterImportance" :min="0" :max="5" :step="1" show-stops :marks="importanceMarks" />
       </div>
-
-      <el-button type="primary" class="apply-btn" @click="applyFilters" :loading="graphStore.loading">
-        应用筛选
-      </el-button>
+      <el-button type="primary" class="apply-btn" @click="applyFilters" :loading="loading">应用筛选</el-button>
     </aside>
 
-    <!-- Main 3D Area -->
-    <section class="graph-area">
-      <!-- Top Right Summary Cards -->
+    <!-- Main Canvas Area -->
+    <section class="graph-area" ref="graphArea">
       <div class="summary-cards">
         <div class="summary-card">
-          <span class="summary-num">{{ graphStore.nodeCount }}</span>
+          <span class="summary-num">{{ nodes.length }}</span>
           <span class="summary-label">节点</span>
         </div>
         <div class="summary-card">
-          <span class="summary-num">{{ graphStore.linkCount }}</span>
+          <span class="summary-num">{{ visibleLinks.length }}</span>
           <span class="summary-label">关联</span>
         </div>
       </div>
 
-      <!-- 3D Container -->
-      <div ref="containerRef" class="three-container">
-        <div v-if="tooltip.visible" class="graph-tooltip" :style="tooltipStyle">
-          <strong>{{ tooltip.title }}</strong>
-          <span class="tt-discipline">{{ tooltip.discipline }}</span>
-          <span class="tt-stars">{{ '★'.repeat(tooltip.importance) }}{{ '☆'.repeat(5 - tooltip.importance) }}</span>
-        </div>
+      <canvas ref="canvasRef" class="graph-canvas" @mousedown="onMouseDown" @mousemove="onMouseMove" @mouseup="onMouseUp" @wheel="onWheel"></canvas>
+
+      <div v-if="tooltip.visible" class="graph-tooltip" :style="tooltipStyle">
+        <strong>{{ tooltip.title }}</strong>
+        <span class="tt-discipline">{{ tooltip.discipline }}</span>
+        <span class="tt-stars">{{ '★'.repeat(tooltip.importance) }}{{ '☆'.repeat(5 - tooltip.importance) }}</span>
       </div>
 
-      <!-- Loading State -->
-      <div v-if="graphStore.loading" class="graph-loading-overlay">
+      <div v-if="loading" class="graph-loading-overlay">
         <LoadingSpinner text="加载图谱数据..." />
       </div>
 
-      <!-- Error State -->
-      <ErrorDisplay
-        v-if="graphStore.error"
-        :message="graphStore.error"
-        @retry="applyFilters"
-        class="graph-error"
-      />
+      <ErrorDisplay v-if="error" :message="error" @retry="applyFilters" class="graph-error" />
 
-      <!-- Bottom Timeline Slider -->
-      <div class="timeline-bar">
-        <el-button size="small" :icon="isPlaying ? 'VideoPause' : 'VideoPlay'" circle @click="togglePlay" />
-        <span class="timeline-label">{{ timelineYear }}</span>
-        <el-slider
-          v-model="timelineYear"
-          :min="timelineMin"
-          :max="timelineMax"
-          :step="1"
-          class="timeline-slider"
-          :marks="timelineMarks"
-          @change="onTimelineChange"
-        />
-      </div>
-
-      <!-- Bottom Right Zoom Controls -->
       <div class="zoom-controls">
-        <el-button size="small" circle @click="zoomIn">
-          <el-icon><ZoomIn /></el-icon>
-        </el-button>
-        <el-button size="small" circle @click="zoomOut">
-          <el-icon><ZoomOut /></el-icon>
-        </el-button>
-        <el-button size="small" circle @click="resetView">
-          <el-icon><RefreshRight /></el-icon>
-        </el-button>
+        <el-button size="small" circle @click="zoomIn"><el-icon><ZoomIn /></el-icon></el-button>
+        <el-button size="small" circle @click="zoomOut"><el-icon><ZoomOut /></el-icon></el-button>
+        <el-button size="small" circle @click="resetView"><el-icon><RefreshRight /></el-icon></el-button>
       </div>
     </section>
 
     <!-- Right Detail Drawer -->
-    <el-drawer
-      v-model="drawerVisible"
-      title="论文详情"
-      direction="rtl"
-      size="400px"
-      :before-close="closeDrawer"
-    >
+    <el-drawer v-model="drawerVisible" title="论文详情" direction="rtl" size="400px">
       <template v-if="selectedNode">
         <div class="drawer-body">
           <div class="drawer-meta">
-            <el-tag :style="disciplineTagStyle" size="small">{{ selectedNode.discipline }}</el-tag>
+            <el-tag :style="getDisciplineTagStyle(selectedNode.discipline)" size="small">{{ selectedNode.discipline }}</el-tag>
             <el-rate :model-value="selectedNode.importance" disabled size="small" show-score text-color="#ff9900" />
           </div>
           <h3 class="drawer-title">{{ selectedNode.title }}</h3>
           <p class="drawer-authors">{{ selectedNode.authors }} &middot; {{ selectedNode.year }}</p>
           <el-divider />
           <p class="drawer-abstract">{{ selectedNode.abstract || '暂无摘要' }}</p>
-
-          <!-- Related Papers -->
           <div v-if="relatedPapers.length" class="related-section">
             <h4 class="related-heading">相关论文</h4>
             <div v-for="rp in relatedPapers" :key="rp.id" class="related-item">
@@ -164,12 +92,7 @@
         </div>
         <div class="drawer-actions">
           <el-button type="primary" @click="goDetail">查看详情</el-button>
-          <el-button
-            :type="isDrawerBookmarked ? 'warning' : 'default'"
-            @click="toggleDrawerBookmark"
-          >
-            {{ isDrawerBookmarked ? '已收藏' : '收藏' }}
-          </el-button>
+          <el-button :type="isDrawerBookmarked ? 'warning' : 'default'" @click="toggleDrawerBookmark">{{ isDrawerBookmarked ? '已收藏' : '收藏' }}</el-button>
         </div>
       </template>
     </el-drawer>
@@ -177,823 +100,503 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, onMounted, onUnmounted, watch } from 'vue'
+import { ref, reactive, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { useGraphStore } from '@/stores/graph'
+import { getGraphRelations } from '@/api/graph'
 import { usePersonalStore } from '@/stores/personal'
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
 import ErrorDisplay from '@/components/common/ErrorDisplay.vue'
 import { ZoomIn, ZoomOut, RefreshRight } from '@element-plus/icons-vue'
-import * as THREE from 'three'
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 
 const router = useRouter()
-const graphStore = useGraphStore()
 const personalStore = usePersonalStore()
 
-// ── Filters ──
+// Filters
 const disciplines = [
-  { value: 'Computer Science', label: '计算机科学', color: '#43a047', count: 0 },
-  { value: 'Physics', label: '物理学', color: '#1e88e5', count: 0 },
-  { value: 'Mathematics', label: '数学', color: '#8e24aa', count: 0 },
-  { value: 'Biology', label: '生物学', color: '#e53935', count: 0 },
-  { value: 'Chemistry', label: '化学', color: '#fb8c00', count: 0 },
-  { value: 'Humanities', label: '人文学科', color: '#3949ab', count: 0 },
-  { value: 'Engineering', label: '工程学', color: '#00897b', count: 0 },
+  { value: 'Computer Science', label: 'CS', color: '#43a047' },
+  { value: 'Physics', label: 'Physics', color: '#1e88e5' },
+  { value: 'Mathematics', label: 'Math', color: '#8e24aa' },
+  { value: 'Biology', label: 'Biology', color: '#e53935' },
+  { value: 'Chemistry', label: 'Chemistry', color: '#fb8c00' },
+  { value: 'Humanities', label: 'Humanities', color: '#3949ab' },
+  { value: 'Engineering', label: 'Engineering', color: '#00897b' },
 ]
-
 const relationTypes = [
-  { value: 'citation', label: '引用关系', cssClass: 'rel-solid' },
-  { value: 'co_citation', label: '共同引用', cssClass: 'rel-dashed' },
+  { value: 'citation', label: '引用', cssClass: 'rel-solid' },
+  { value: 'co_citation', label: '共引', cssClass: 'rel-dashed' },
   { value: 'shared_keywords', label: '同关键词', cssClass: 'rel-dotted' },
 ]
-
-const activeDisciplines = ref([])
-const activeRelations = ref([])
+const activeDisciplines = ref(disciplines.map(d => d.value))
 const filterYearFrom = ref(null)
 const filterYearTo = ref(null)
+const activeRelations = ref(relationTypes.map(r => r.value))
 const filterImportance = ref(0)
-
-const importanceMarks = {
-  0: '不限',
-  1: '★',
-  2: '★★',
-  3: '★★★',
-  4: '★★★★',
-  5: '★★★★★',
-}
-
-function onDisciplineChange(val) {
-  if (activeDisciplines.value.includes(val)) {
-    activeDisciplines.value = activeDisciplines.value.filter(v => v !== val)
-  } else {
-    activeDisciplines.value = [...activeDisciplines.value, val]
-  }
-}
-
-function onRelationChange(val) {
-  if (activeRelations.value.includes(val)) {
-    activeRelations.value = activeRelations.value.filter(v => v !== val)
-  } else {
-    activeRelations.value = [...activeRelations.value, val]
-  }
-}
-
-function applyFilters() {
-  graphStore.fetchGraph({
-    discipline: activeDisciplines.value,
-    year_from: filterYearFrom.value,
-    year_to: filterYearTo.value,
-    importance_min: filterImportance.value > 0 ? filterImportance.value : null,
-    relation_types: activeRelations.value,
-  })
-}
-
-// ── Timeline ──
-const timelineYear = ref(2024)
-const timelineMin = ref(1990)
-const timelineMax = ref(2026)
-const isPlaying = ref(false)
-let playTimer = null
-
-const timelineMarks = computed(() => {
-  const marks = {}
-  marks[timelineMin.value] = String(timelineMin.value)
-  marks[timelineMax.value] = String(timelineMax.value)
-  return marks
-})
-
-function togglePlay() {
-  isPlaying.value = !isPlaying.value
-  if (isPlaying.value) {
-    const run = () => {
-      if (!isPlaying.value) return
-      if (timelineYear.value < timelineMax.value) {
-        timelineYear.value++
-      } else {
-        timelineYear.value = timelineMin.value
-      }
-      onTimelineChange()
-      playTimer = setTimeout(run, 800)
-    }
-    playTimer = setTimeout(run, 800)
-  } else {
-    clearTimeout(playTimer)
-  }
-}
-
-function onTimelineChange() {
-  // filter visualization by year
-  filterYearTo.value = timelineYear.value
-  filterYearFrom.value = timelineMin.value
-  applyFilters()
-}
-
-// ── Drawer ──
-const drawerVisible = ref(false)
-const selectedNode = ref(null)
+const importanceMarks = { 0: '全部', 1: '★', 2: '★★', 3: '★★★', 4: '★★★★', 5: '★★★★★' }
 
 const disciplineColorMap = {
+  'Computer Science': '#43a047', 'Physics': '#1e88e5', 'Mathematics': '#8e24aa',
+  'Biology': '#e53935', 'Chemistry': '#fb8c00', 'Humanities': '#3949ab', 'Engineering': '#00897b',
+}
+const disciplineTagStyles = {
   'Computer Science': { background: '#e8f5e9', borderColor: '#a5d6a7', color: '#2e7d32' },
   'Physics': { background: '#e3f2fd', borderColor: '#90caf9', color: '#1565c0' },
+  'Mathematics': { background: '#f3e5f5', borderColor: '#ce93d8', color: '#6a1b9a' },
   'Biology': { background: '#fce4ec', borderColor: '#ef9a9a', color: '#c62828' },
   'Chemistry': { background: '#fff3e0', borderColor: '#ffcc80', color: '#e65100' },
-  'Mathematics': { background: '#f3e5f5', borderColor: '#ce93d8', color: '#6a1b9a' },
   'Humanities': { background: '#e8eaf6', borderColor: '#9fa8da', color: '#283593' },
   'Engineering': { background: '#e0f2f1', borderColor: '#80cbc4', color: '#00695c' },
 }
+function getDisciplineTagStyle(discipline) { return disciplineTagStyles[discipline] || {} }
 
-const disciplineTagStyle = computed(() => {
-  const c = disciplineColorMap[selectedNode.value?.discipline]
-  if (c) return c
-  return {}
-})
+// Data
+const nodes = ref([])
+const links = ref([])
+const loading = ref(false)
+const error = ref(null)
 
-const relatedPapers = computed(() => {
-  if (!selectedNode.value || !graphStore.links) return []
-  const nodeId = selectedNode.value.id
-  const related = []
-  for (const link of graphStore.links) {
-    if (link.source === nodeId || link.target === nodeId) {
-      const otherId = link.source === nodeId ? link.target : link.source
-      const otherNode = graphStore.nodes.find(n => n.id === otherId)
-      if (otherNode) {
-        const relationLabelMap = {
-          citation: '引用',
-          co_citation: '共同引用',
-          shared_keywords: '同关键词',
-        }
-        related.push({
-          ...otherNode,
-          relationLabel: relationLabelMap[link.relation_type] || link.relation_type || '关联',
-        })
-      }
-    }
-  }
-  return related.slice(0, 10)
-})
+// Canvas
+const canvasRef = ref(null)
+const graphArea = ref(null)
+let ctx = null
+let animationId = null
+let viewScale = 1, viewOffsetX = 0, viewOffsetY = 0
 
-const isDrawerBookmarked = computed(() => {
-  if (!selectedNode.value) return false
-  return personalStore.isBookmarked(selectedNode.value.id)
-})
+// Simulation state
+const simNodes = ref([])
+const simLinks = ref([])
 
-async function toggleDrawerBookmark() {
-  if (!selectedNode.value) return
-  await personalStore.toggleBookmark(selectedNode.value)
-}
-
-function goDetail() {
-  if (selectedNode.value) {
-    drawerVisible.value = false
-    router.push(`/papers/${selectedNode.value.id}`)
-  }
-}
-
-function closeDrawer() {
-  drawerVisible.value = false
-  selectedNode.value = null
-}
-
-// ── Three.js 3D Scene ──
-const containerRef = ref(null)
-
-const nodeColorMap = {
-  'Computer Science': 0x43a047,
-  'Physics': 0x1e88e5,
-  'Mathematics': 0x8e24aa,
-  'Biology': 0xe53935,
-  'Chemistry': 0xfb8c00,
-  'Humanities': 0x3949ab,
-  'Engineering': 0x00897b,
-}
-
-const linkStyleMap = {
-  citation: { color: 0x3d6b4f, dashSize: 0, dashOffset: 0 },
-  co_citation: { color: 0xe6a23c, dashSize: 0.3, dashOffset: 0.3 },
-  shared_keywords: { color: 0x8c7a5a, dashSize: 0.15, dashOffset: 0.15 },
-}
-
-let scene, camera, renderer, controls, nodesGroup, linksGroup, raycaster, mouse
-let animationId
-let hoveredNode = null
-
+// Interaction
 const tooltip = reactive({ visible: false, title: '', discipline: '', importance: 0, x: 0, y: 0 })
 const tooltipStyle = computed(() => ({ left: tooltip.x + 'px', top: tooltip.y + 'px' }))
+let hoveredNode = null
+let draggingNode = null
+let mouseDown = false
+let mouseX = 0, mouseY = 0
 
-function initScene() {
-  const container = containerRef.value
-  if (!container) return
-
-  const width = container.clientWidth
-  const height = container.clientHeight
-
-  scene = new THREE.Scene()
-  scene.background = new THREE.Color(varToHex('--bg', '#faf8f5'))
-
-  camera = new THREE.PerspectiveCamera(55, width / height, 0.1, 1000)
-  camera.position.set(0, 3, 14)
-
-  renderer = new THREE.WebGLRenderer({ antialias: true })
-  renderer.setSize(width, height)
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-  container.appendChild(renderer.domElement)
-
-  // Lights
-  scene.add(new THREE.AmbientLight(0xffffff, 0.6))
-  const dirLight = new THREE.DirectionalLight(0xffffff, 0.8)
-  dirLight.position.set(10, 15, 10)
-  scene.add(dirLight)
-
-  // Orbit Controls
-  controls = new OrbitControls(camera, renderer.domElement)
-  controls.enableDamping = true
-  controls.dampingFactor = 0.08
-  controls.minDistance = 4
-  controls.maxDistance = 25
-  controls.autoRotate = true
-  controls.autoRotateSpeed = 0.4
-  controls.maxPolarAngle = Math.PI * 0.8
-
-  // Groups
-  linksGroup = new THREE.Group()
-  nodesGroup = new THREE.Group()
-  scene.add(linksGroup)
-  scene.add(nodesGroup)
-
-  // Soft background particles
-  const particlesGeo = new THREE.BufferGeometry()
-  const particlePositions = []
-  for (let i = 0; i < 200; i++) {
-    particlePositions.push((Math.random() - 0.5) * 30)
-    particlePositions.push((Math.random() - 0.5) * 30)
-    particlePositions.push((Math.random() - 0.5) * 30)
-  }
-  particlesGeo.setAttribute('position', new THREE.Float32BufferAttribute(particlePositions, 3))
-  const particlesMat = new THREE.PointsMaterial({ color: 0xdbc9a0, size: 0.04, transparent: true, opacity: 0.6 })
-  scene.add(new THREE.Points(particlesGeo, particlesMat))
-
-  // Raycaster
-  raycaster = new THREE.Raycaster()
-  raycaster.params.Points.threshold = 0.5
-  mouse = new THREE.Vector2()
-
-  renderer.domElement.addEventListener('mousemove', onMouseMove)
-  renderer.domElement.addEventListener('click', onNodeClick)
-  window.addEventListener('resize', onResize)
-}
-
-function varToHex(varName, fallback) {
-  const value = getComputedStyle(document.documentElement).getPropertyValue(varName).trim()
-  if (value && value.startsWith('#')) return value
-  return fallback
-}
-
-function createGraph() {
-  // Clear existing
-  [nodesGroup, linksGroup].forEach(group => {
-    while (group.children.length) {
-      const c = group.children[0]
-      if (c.geometry) c.geometry.dispose()
-      if (c.material) c.material.dispose()
-      group.remove(c)
-    }
+// Drawer
+const drawerVisible = ref(false)
+const selectedNode = ref(null)
+const relatedPapers = computed(() => {
+  if (!selectedNode.value) return []
+  const connectedLinks = simLinks.value.filter(l => l.source.id === selectedNode.value.id || l.target.id === selectedNode.value.id)
+  return connectedLinks.map(l => {
+    const other = l.source.id === selectedNode.value.id ? l.target : l.source
+    const labels = { citation: '引用', co_citation: '共引', shared_keywords: '同关键词', shared_authors: '同作者' }
+    return { ...other, relationLabel: labels[l.type] || l.type }
   })
+})
+const isDrawerBookmarked = computed(() => selectedNode.value && personalStore.isBookmarked(selectedNode.value.id))
 
-  if (!graphStore.nodes.length) return
+// API
+async function applyFilters() {
+  loading.value = true
+  error.value = null
+  try {
+    const params = {}
+    if (activeDisciplines.value.length && activeDisciplines.value.length < disciplines.length) {
+      params.discipline = activeDisciplines.value.join(',')
+    }
+    if (filterYearFrom.value) params.year_from = filterYearFrom.value
+    if (filterYearTo.value) params.year_to = filterYearTo.value
+    if (filterImportance.value > 0) params.importance_min = filterImportance.value
+    if (activeRelations.value.length && activeRelations.value.length < relationTypes.length) {
+      params.relation_types = activeRelations.value.join(',')
+    }
+    const data = await getGraphRelations(params)
+    nodes.value = data.nodes || []
+    links.value = data.links || []
+    initSimulation()
+  } catch (e) {
+    error.value = e.message
+  } finally {
+    loading.value = false
+  }
+}
 
-  // Transform node positions into 3D space
-  const nodeCount = graphStore.nodes.length
-  if (nodeCount === 0) return
+// Force simulation
+function initSimulation() {
+  const area = graphArea.value
+  const w = area ? area.clientWidth - 40 : 700
+  const h = area ? area.clientHeight - 60 : 500
 
-  // Create a force-like layout using Fibonacci sphere (gives nice even distribution)
-  const radius = 5
   const nodeMap = {}
-  const positions = []
-
-  // Use stored positions if available, otherwise compute layout
-  graphStore.nodes.forEach((node, i) => {
-    let x, y, z
-    if (node.x !== undefined) {
-      // Use precomputed positions scaled to our 3D space
-      x = (node.x || 0) * 8 - 4
-      y = (node.y || 0) * 8 - 4
-      z = (node.z || 0) * 8 - 4
-    } else {
-      // Fibonacci sphere
-      const phi = Math.acos(1 - 2 * (i + 0.5) / nodeCount)
-      const theta = Math.PI * (1 + Math.sqrt(5)) * i
-      x = radius * Math.sin(phi) * Math.cos(theta)
-      y = radius * Math.sin(phi) * Math.sin(theta)
-      z = radius * Math.cos(phi)
+  simNodes.value = nodes.value.map(n => {
+    const obj = {
+      id: n.id, title: n.title, discipline: n.discipline, importance: n.importance,
+      year: n.year, keywords: n.keywords, authors: n.authors, abstract: n.abstract,
+      x: Math.random() * w * 0.8 + w * 0.1, y: Math.random() * h * 0.8 + h * 0.1,
+      vx: 0, vy: 0, radius: 16 + n.importance * 5,
     }
-    positions.push({ x, y, z })
-    nodeMap[node.id] = i
+    nodeMap[n.id] = obj
+    return obj
   })
 
-  // Create nodes
-  graphStore.nodes.forEach((node, i) => {
-    const pos = positions[i]
-    const importance = node.importance || 1
-    const size = 0.18 + importance * 0.08
-    const color = nodeColorMap[node.discipline] || 0x8c7a5a
+  simLinks.value = links.value.map(l => {
+    const source = nodeMap[l.source]
+    const target = nodeMap[l.target]
+    if (!source || !target) return null
+    return { source, target, type: l.type, strength: l.strength || 1 }
+  }).filter(Boolean)
 
-    const geo = new THREE.SphereGeometry(size, 20, 20)
-    const mat = new THREE.MeshStandardMaterial({
-      color,
-      roughness: 0.35,
-      metalness: 0.15,
-      emissive: color,
-      emissiveIntensity: 0.2,
-    })
-    const mesh = new THREE.Mesh(geo, mat)
-    mesh.position.set(pos.x, pos.y, pos.z)
-    mesh.userData = { node, id: node.id, baseColor: color, isNode: true }
-    nodesGroup.add(mesh)
-  })
-
-  // Create links
-  graphStore.links.forEach(link => {
-    const sourceIdx = nodeMap[link.source]
-    const targetIdx = nodeMap[link.target]
-    if (sourceIdx === undefined || targetIdx === undefined) return
-
-    const srcPos = positions[sourceIdx]
-    const tgtPos = positions[targetIdx]
-
-    const start = new THREE.Vector3(srcPos.x, srcPos.y, srcPos.z)
-    const end = new THREE.Vector3(tgtPos.x, tgtPos.y, tgtPos.z)
-    const mid = new THREE.Vector3().addVectors(start, end).multiplyScalar(0.5)
-
-    const direction = new THREE.Vector3().subVectors(end, start)
-    const length = direction.length()
-
-    const style = linkStyleMap[link.relation_type] || linkStyleMap.citation
-
-    // Use dashed line for co_citation and shared_keywords
-    if (style.dashSize > 0) {
-      const points = [start, end]
-      const lineGeo = new THREE.BufferGeometry().setFromPoints(points)
-      const lineMat = new THREE.LineDashedMaterial({
-        color: style.color,
-        dashSize: style.dashSize * 2,
-        gapSize: style.dashSize,
-        linewidth: 1,
-        transparent: true,
-        opacity: 0.6,
-      })
-      const line = new THREE.Line(lineGeo, lineMat)
-      line.computeLineDistances()
-      linksGroup.add(line)
-    } else {
-      const points = [start, end]
-      const lineGeo = new THREE.BufferGeometry().setFromPoints(points)
-      const lineMat = new THREE.LineBasicMaterial({
-        color: style.color,
-        linewidth: 1,
-        transparent: true,
-        opacity: 0.55,
-      })
-      linksGroup.add(new THREE.Line(lineGeo, lineMat))
-    }
-  })
+  selectedNode.value = null
+  drawerVisible.value = false
+  viewScale = 1
+  viewOffsetX = 0
+  viewOffsetY = 0
 }
 
-function onMouseMove(event) {
-  if (!containerRef.value) return
-  const rect = containerRef.value.getBoundingClientRect()
-  mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1
-  mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1
+// Simulation tick
+const CENTER_X_FACTOR = 0.5, CENTER_Y_FACTOR = 0.5
+const REPULSION = 3000, ATTRACTION = 0.005, DAMPING = 0.85
 
-  raycaster.setFromCamera(mouse, camera)
-  const intersects = raycaster.intersectObjects(nodesGroup.children, false)
+function tick() {
+  const area = graphArea.value
+  if (!area) return
+  const w = area.clientWidth, h = area.clientHeight
 
-  // Reset previous hover
-  if (hoveredNode) {
-    hoveredNode.material.emissive.set(hoveredNode.material.color)
-    hoveredNode.material.emissiveIntensity = 0.2
-    hoveredNode = null
+  // Forces
+  for (const node of simNodes.value) {
+    if (node === draggingNode) continue
+    // Repulsion between all nodes
+    for (const other of simNodes.value) {
+      if (node === other) continue
+      const dx = node.x - other.x, dy = node.y - other.y
+      const dist = Math.max(Math.sqrt(dx * dx + dy * dy), 1)
+      const force = REPULSION / (dist * dist)
+      node.vx += (dx / dist) * force
+      node.vy += (dy / dist) * force
+    }
+    // Center gravity
+    node.vx += (w * CENTER_X_FACTOR - node.x) * ATTRACTION
+    node.vy += (h * CENTER_Y_FACTOR - node.y) * ATTRACTION
+    // Damping
+    node.vx *= DAMPING
+    node.vy *= DAMPING
+    // Update position
+    node.x += node.vx
+    node.y += node.vy
+    // Keep in bounds
+    node.x = Math.max(node.radius, Math.min(w - node.radius, node.x))
+    node.y = Math.max(node.radius, Math.min(h - node.radius, node.y))
   }
 
-  if (intersects.length > 0) {
-    const obj = intersects[0].object
-    if (obj.userData.isNode) {
-      hoveredNode = obj
-      obj.material.emissive.set(0xffffff)
-      obj.material.emissiveIntensity = 0.7
-
-      const node = obj.userData.node
-      tooltip.title = node.title || '未知标题'
-      tooltip.discipline = node.discipline || '未知学科'
-      tooltip.importance = node.importance || 0
-      tooltip.x = event.clientX - containerRef.value.getBoundingClientRect().left + 15
-      tooltip.y = event.clientY - containerRef.value.getBoundingClientRect().top - 10
-      tooltip.visible = true
-      containerRef.value.style.cursor = 'pointer'
-    } else {
-      tooltip.visible = false
-      containerRef.value.style.cursor = 'grab'
-    }
-  } else {
-    tooltip.visible = false
-    containerRef.value.style.cursor = 'default'
+  // Link forces
+  for (const link of simLinks.value) {
+    const dx = link.target.x - link.source.x, dy = link.target.y - link.source.y
+    const dist = Math.max(Math.sqrt(dx * dx + dy * dy), 1)
+    const targetDist = 80 + link.strength * 10
+    const force = (dist - targetDist) * 0.01
+    const fx = (dx / dist) * force, fy = (dy / dist) * force
+    if (link.source !== draggingNode) { link.source.vx += fx; link.source.vy += fy }
+    if (link.target !== draggingNode) { link.target.vx -= fx; link.target.vy -= fy }
   }
 }
 
-function onNodeClick(event) {
-  if (!containerRef.value) return
-  const rect = containerRef.value.getBoundingClientRect()
-  mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1
-  mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1
+// Canvas rendering
+function draw() {
+  const canvas = canvasRef.value
+  const area = graphArea.value
+  if (!canvas || !area || !ctx) return
+  const w = area.clientWidth, h = area.clientHeight
+  canvas.width = w * devicePixelRatio
+  canvas.height = h * devicePixelRatio
+  canvas.style.width = w + 'px'
+  canvas.style.height = h + 'px'
+  ctx.setTransform(1, 0, 0, 1, 0, 0)
+  ctx.scale(devicePixelRatio, devicePixelRatio)
 
-  raycaster.setFromCamera(mouse, camera)
-  const intersects = raycaster.intersectObjects(nodesGroup.children, false)
-  if (intersects.length > 0) {
-    const obj = intersects[0].object
-    if (obj.userData.isNode) {
-      selectedNode.value = obj.userData.node
-      drawerVisible.value = true
+  // Background
+  ctx.fillStyle = '#faf8f5'
+  ctx.fillRect(0, 0, w, h)
+
+  ctx.save()
+  ctx.translate(viewOffsetX + w / 2, viewOffsetY + h / 2)
+  ctx.scale(viewScale, viewScale)
+  ctx.translate(-w / 2, -h / 2)
+
+  // Draw links
+  const relationStyles = {
+    citation: { color: '#3d6b4f', dash: [], width: 1.8 },
+    co_citation: { color: '#e6a23c', dash: [6, 4], width: 1.4 },
+    shared_keywords: { color: '#8c7a5a', dash: [3, 4], width: 1.2 },
+    shared_authors: { color: '#6b5f4a', dash: [8, 4, 2, 4], width: 1 },
+  }
+  for (const link of simLinks.value) {
+    const style = relationStyles[link.type] || relationStyles.shared_keywords
+    ctx.beginPath()
+    ctx.setLineDash(style.dash)
+    ctx.strokeStyle = style.color
+    ctx.lineWidth = style.width
+    const hovered = hoveredNode && (link.source === hoveredNode || link.target === hoveredNode)
+    if (hovered) {
+      ctx.strokeStyle = style.color
+      ctx.lineWidth = style.width + 1.5
+      ctx.globalAlpha = 0.9
+    } else {
+      ctx.globalAlpha = 0.35
+    }
+    ctx.moveTo(link.source.x, link.source.y)
+    ctx.lineTo(link.target.x, link.target.y)
+    ctx.stroke()
+
+    // Draw relation label at midpoint if related to hovered
+    if (hovered) {
+      const mx = (link.source.x + link.target.x) / 2
+      const my = (link.source.y + link.target.y) / 2
+      ctx.setLineDash([])
+      ctx.fillStyle = style.color
+      ctx.font = '10px sans-serif'
+      ctx.globalAlpha = 0.8
+      const labelMap = { citation: '引用', co_citation: '共引', shared_keywords: '同关键词', shared_authors: '同作者' }
+      ctx.fillText(labelMap[link.type] || link.type, mx - 12, my - 6)
     }
   }
+  ctx.setLineDash([])
+  ctx.globalAlpha = 1
+
+  // Draw nodes
+  for (const node of simNodes.value) {
+    const isHovered = node === hoveredNode
+    const color = disciplineColorMap[node.discipline] || '#8c7a5a'
+    const r = isHovered ? node.radius + 3 : node.radius
+    const alpha = hoveredNode && !isHovered ? 0.25 : 1
+
+    ctx.globalAlpha = alpha
+
+    // Glow on hover
+    if (isHovered) {
+      ctx.beginPath()
+      ctx.arc(node.x, node.y, r + 6, 0, Math.PI * 2)
+      ctx.fillStyle = color + '30'
+      ctx.fill()
+    }
+
+    // Node circle
+    const grad = ctx.createRadialGradient(node.x - r * 0.3, node.y - r * 0.3, r * 0.1, node.x, node.y, r)
+    grad.addColorStop(0, color)
+    grad.addColorStop(1, color + '99')
+    ctx.beginPath()
+    ctx.arc(node.x, node.y, r, 0, Math.PI * 2)
+    ctx.fillStyle = grad
+    ctx.fill()
+    ctx.strokeStyle = '#fff'
+    ctx.lineWidth = 2
+    ctx.stroke()
+
+    // Label
+    if (r > 20 || isHovered) {
+      ctx.fillStyle = '#fff'
+      ctx.font = (isHovered ? 'bold ' : '') + Math.max(9, r * 0.32) + 'px sans-serif'
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      const label = node.title.length > 8 ? node.title.slice(0, 8) + '…' : node.title
+      ctx.fillText(label, node.x, node.y)
+    }
+  }
+  ctx.globalAlpha = 1
+  ctx.restore()
+
+  // Legend bottom-right
+  ctx.fillStyle = '#fff'
+  ctx.fillRect(w - 170, h - 50, 158, 42)
+  ctx.strokeStyle = '#e8e4dc'
+  ctx.lineWidth = 1
+  ctx.strokeRect(w - 170, h - 50, 158, 42)
+  ctx.font = '10px sans-serif'
+  ctx.fillStyle = '#3d6b4f'; ctx.fillText('━━ 引用', w - 160, h - 32)
+  ctx.fillStyle = '#e6a23c'; ctx.fillText('╌╌ 共引', w - 100, h - 32)
+  ctx.fillStyle = '#8c7a5a'; ctx.fillText('··· 同关键词', w - 160, h - 16)
 }
 
 function animate() {
+  tick()
+  draw()
   animationId = requestAnimationFrame(animate)
-  controls.update()
-  renderer.render(scene, camera)
 }
 
-function onResize() {
-  if (!containerRef.value) return
-  const w = containerRef.value.clientWidth
-  const h = containerRef.value.clientHeight
-  camera.aspect = w / h
-  camera.updateProjectionMatrix()
-  renderer.setSize(w, h)
+// Mouse events
+function screenToWorld(sx, sy) {
+  const area = graphArea.value
+  if (!area) return { x: sx, y: sy }
+  const w = area.clientWidth, h = area.clientHeight
+  return {
+    x: (sx - viewOffsetX - w / 2) / viewScale + w / 2,
+    y: (sy - viewOffsetY - h / 2) / viewScale + h / 2,
+  }
 }
 
-// Zoom controls
-function zoomIn() {
-  camera.position.multiplyScalar(0.85)
-}
-function zoomOut() {
-  camera.position.multiplyScalar(1.15)
-}
-function resetView() {
-  camera.position.set(0, 3, 14)
-  controls.target.set(0, 0, 0)
-  controls.update()
+function findNode(sx, sy) {
+  const { x, y } = screenToWorld(sx, sy)
+  for (let i = simNodes.value.length - 1; i >= 0; i--) {
+    const node = simNodes.value[i]
+    const dx = x - node.x, dy = y - node.y
+    if (Math.sqrt(dx * dx + dy * dy) < node.radius + 4) return node
+  }
+  return null
 }
 
-// Watch graph data changes
-watch(
-  () => [graphStore.nodes, graphStore.links],
-  () => {
-    if (scene) createGraph()
-  },
-  { deep: true }
-)
+function onMouseDown(e) {
+  const rect = canvasRef.value.getBoundingClientRect()
+  mouseX = e.clientX - rect.left
+  mouseY = e.clientY - rect.top
+  mouseDown = true
+  const node = findNode(mouseX, mouseY)
+  if (node) {
+    draggingNode = node
+    canvasRef.value.style.cursor = 'grabbing'
+  }
+}
 
+function onMouseMove(e) {
+  const rect = canvasRef.value.getBoundingClientRect()
+  const sx = e.clientX - rect.left, sy = e.clientY - rect.top
+
+  if (draggingNode) {
+    const { x, y } = screenToWorld(sx, sy)
+    draggingNode.x = x
+    draggingNode.y = y
+    mouseX = sx
+    mouseY = sy
+    return
+  }
+
+  const node = findNode(sx, sy)
+  if (node !== hoveredNode) {
+    hoveredNode = node
+    canvasRef.value.style.cursor = node ? 'pointer' : 'default'
+  }
+
+  if (node) {
+    tooltip.title = node.title
+    tooltip.discipline = node.discipline
+    tooltip.importance = node.importance
+    tooltip.x = sx + 15
+    tooltip.y = sy - 10
+    tooltip.visible = true
+  } else {
+    tooltip.visible = false
+  }
+  mouseX = sx
+  mouseY = sy
+}
+
+function onMouseUp(e) {
+  if (draggingNode) {
+    canvasRef.value.style.cursor = hoveredNode ? 'pointer' : 'default'
+    draggingNode = null
+  } else {
+    const rect = canvasRef.value.getBoundingClientRect()
+    const sx = e.clientX - rect.left, sy = e.clientY - rect.top
+    const node = findNode(sx, sy)
+    if (node) {
+      selectedNode.value = node
+      drawerVisible.value = true
+    }
+  }
+  mouseDown = false
+}
+
+function onWheel(e) {
+  e.preventDefault()
+  const delta = e.deltaY > 0 ? 0.9 : 1.1
+  viewScale = Math.max(0.2, Math.min(3, viewScale * delta))
+}
+
+// Controls
+function zoomIn() { viewScale = Math.min(3, viewScale * 1.2) }
+function zoomOut() { viewScale = Math.max(0.2, viewScale * 0.8) }
+function resetView() { viewScale = 1; viewOffsetX = 0; viewOffsetY = 0 }
+
+// Drawer actions
+function goDetail() {
+  if (selectedNode.value) {
+    router.push(`/papers/${selectedNode.value.id}`)
+  }
+}
+async function toggleDrawerBookmark() {
+  if (selectedNode.value) {
+    await personalStore.toggleBookmark({ id: selectedNode.value.id, ...selectedNode.value })
+  }
+}
+
+// Filter actions
+function onDisciplineChange(val) {
+  const idx = activeDisciplines.value.indexOf(val)
+  if (idx >= 0) activeDisciplines.value.splice(idx, 1)
+  else activeDisciplines.value.push(val)
+}
+function onRelationChange(val) {
+  const idx = activeRelations.value.indexOf(val)
+  if (idx >= 0) activeRelations.value.splice(idx, 1)
+  else activeRelations.value.push(val)
+}
+
+const visibleLinks = computed(() => {
+  if (!hoveredNode) return simLinks.value
+  return simLinks.value.filter(l => l.source === hoveredNode || l.target === hoveredNode)
+})
+
+// Init
 onMounted(async () => {
-  initScene()
+  await nextTick()
+  const canvas = canvasRef.value
+  if (canvas) ctx = canvas.getContext('2d')
+  await applyFilters()
   animate()
-  await graphStore.fetchGraph()
-  if (scene) createGraph()
-  // Fetch disciplines count
-  try {
-    await personalStore.fetchAll()
-  } catch {}
 })
 
 onUnmounted(() => {
-  cancelAnimationFrame(animationId)
-  clearTimeout(playTimer)
-  window.removeEventListener('resize', onResize)
-  if (renderer) {
-    renderer.domElement.removeEventListener('mousemove', onMouseMove)
-    renderer.domElement.removeEventListener('click', onNodeClick)
-    renderer.dispose()
-  }
-  if (scene) {
-    scene.traverse(obj => {
-      if (obj.geometry) obj.geometry.dispose()
-      if (obj.material) obj.material.dispose()
-    })
-  }
+  if (animationId) cancelAnimationFrame(animationId)
 })
 </script>
 
 <style scoped>
-.home-page {
-  display: flex;
-  height: calc(100vh - 100px);
-  gap: 0;
-  position: relative;
-}
-
-/* ── Left Filter Panel ── */
+.home-page { display: flex; height: calc(100vh - 48px); gap: 0; }
 .filter-panel {
-  width: 200px;
-  flex-shrink: 0;
-  background: var(--surface);
-  border-right: 1px solid var(--border);
-  padding: 16px 12px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  width: 200px; background: var(--surface); border-right: 1px solid var(--border);
+  padding: 16px; overflow-y: auto; flex-shrink: 0; display: flex; flex-direction: column; gap: 6px;
 }
+.filter-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.filter-section { margin-bottom: 2px; }
+.filter-section-label { font-size: 11px; color: var(--text-secondary); font-weight: 600; display: block; margin-bottom: 4px; }
+.discipline-list, .relation-list { display: flex; flex-direction: column; gap: 3px; }
+.discipline-list :deep(.el-checkbox) { font-size: 11px; margin-right: 0; }
+.discipline-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+.relation-list :deep(.el-checkbox) { font-size: 11px; margin-right: 0; }
+.relation-preview { display: inline-block; width: 18px; height: 2px; vertical-align: middle; margin-right: 4px; }
+.rel-solid { background: #3d6b4f; }
+.rel-dashed { background: transparent; border-top: 2px dashed #e6a23c; }
+.rel-dotted { background: transparent; border-top: 2px dotted #8c7a5a; }
+.year-row { display: flex; align-items: center; gap: 6px; }
+.year-input { width: 80px; }
+.year-sep { font-size: 11px; color: var(--text-muted); }
+.apply-btn { margin-top: auto; width: 100%; background: var(--accent); border-color: var(--accent); }
 
-.filter-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 8px;
-}
-
-.filter-section {
-  margin-bottom: 10px;
-}
-
-.filter-section-label {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-muted);
-  display: block;
-  margin-bottom: 4px;
-}
-
-.discipline-list,
-.relation-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.discipline-list :deep(.el-checkbox) {
-  font-size: 12px;
-  height: 26px;
-}
-
-.discipline-list :deep(.el-checkbox__label) {
-  font-size: 12px;
-}
-
-.discipline-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  margin-right: 6px;
-  vertical-align: middle;
-}
-
-.discipline-count {
-  color: var(--text-muted);
-  font-size: 11px;
-}
-
-.relation-preview {
-  display: inline-block;
-  width: 20px;
-  height: 2px;
-  margin-right: 6px;
-  vertical-align: middle;
-}
-
-.rel-solid { background: var(--accent); }
-.rel-dashed { background: repeating-linear-gradient(90deg, var(--warn) 0px, var(--warn) 4px, transparent 4px, transparent 7px); }
-.rel-dotted { background: repeating-linear-gradient(90deg, var(--text-muted) 0px, var(--text-muted) 2px, transparent 2px, transparent 5px); }
-
-.year-row {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.year-input {
-  width: 85px;
-}
-
-.year-sep {
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
-.relation-list :deep(.el-checkbox) {
-  font-size: 12px;
-  height: 26px;
-}
-
-.apply-btn {
-  width: 100%;
-  margin-top: 8px;
-}
-
-/* ── Graph Area ── */
-.graph-area {
-  flex: 1;
-  position: relative;
-  overflow: hidden;
-}
-
-.three-container {
-  width: 100%;
-  height: 100%;
-  position: relative;
-}
-
-.three-container canvas {
-  display: block;
-}
-
-/* Summary Cards */
-.summary-cards {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: flex;
-  gap: 8px;
-  z-index: 10;
-}
-
-.summary-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 8px 16px;
-  text-align: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
-
-.summary-num {
-  display: block;
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--accent);
-}
-
-.summary-label {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-/* Tooltip */
+.graph-area { flex: 1; position: relative; overflow: hidden; background: #faf8f5; }
+.graph-canvas { width: 100%; height: 100%; display: block; }
+.summary-cards { position: absolute; top: 12px; right: 12px; display: flex; gap: 8px; z-index: 5; }
+.summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+.summary-num { font-size: 18px; font-weight: 700; color: var(--accent); display: block; }
+.summary-label { font-size: 10px; color: var(--text-muted); }
 .graph-tooltip {
-  position: absolute;
-  background: rgba(44, 36, 22, 0.92);
-  color: #fff;
-  padding: 10px 14px;
-  border-radius: 6px;
-  font-size: 13px;
-  max-width: 260px;
-  pointer-events: none;
-  z-index: 20;
+  position: absolute; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 12px; font-size: 12px; z-index: 10; pointer-events: none; box-shadow: 0 4px 12px rgba(0,0,0,0.06);
 }
+.graph-tooltip strong { display: block; color: var(--text); margin-bottom: 2px; }
+.tt-discipline { font-size: 10px; color: var(--text-muted); margin-right: 6px; }
+.tt-stars { font-size: 10px; color: #e6a23c; }
+.graph-loading-overlay, .graph-error { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 5; }
+.zoom-controls { position: absolute; bottom: 12px; right: 12px; display: flex; gap: 4px; z-index: 5; }
+.zoom-controls .el-button { background: var(--surface); border-color: var(--border); color: var(--text-secondary); box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
 
-.graph-tooltip strong {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 13px;
-}
-
-.tt-discipline {
-  display: inline-block;
-  padding: 1px 6px;
-  background: var(--accent);
-  border-radius: 3px;
-  font-size: 11px;
-  margin-right: 6px;
-}
-
-.tt-stars {
-  color: #ffcc00;
-  font-size: 12px;
-}
-
-/* Loading & Error */
-.graph-loading-overlay {
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(250, 248, 245, 0.8);
-  z-index: 15;
-}
-
-.graph-error {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 15;
-}
-
-/* Timeline */
-.timeline-bar {
-  position: absolute;
-  bottom: 8px;
-  left: 16px;
-  right: 100px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 6px 14px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  z-index: 10;
-}
-
-.timeline-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text);
-  min-width: 36px;
-}
-
-.timeline-slider {
-  flex: 1;
-}
-
-/* Zoom Controls */
-.zoom-controls {
-  position: absolute;
-  bottom: 60px;
-  right: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  z-index: 10;
-}
-
-/* ── Drawer ── */
-.drawer-body {
-  padding: 0 4px;
-}
-
-.drawer-meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.drawer-title {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--text);
-  line-height: 1.4;
-  margin-bottom: 8px;
-}
-
-.drawer-authors {
-  font-size: 13px;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-
-.drawer-abstract {
-  font-size: 13px;
-  color: var(--text-secondary);
-  line-height: 1.7;
-}
-
-.related-section {
-  margin-top: 16px;
-}
-
-.related-heading {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 8px;
-}
-
-.related-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 13px;
-}
-
-.related-title {
-  color: var(--text-secondary);
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.drawer-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 20px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-}
+.drawer-body { padding: 0 4px; }
+.drawer-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.drawer-title { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px; line-height: 1.3; }
+.drawer-authors { font-size: 13px; color: var(--text-secondary); margin-bottom: 4px; }
+.drawer-abstract { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+.related-section { margin-top: 16px; }
+.related-heading { font-size: 14px; color: var(--text); margin-bottom: 8px; }
+.related-item { display: flex; gap: 8px; margin-bottom: 6px; align-items: center; }
+.related-title { font-size: 12px; color: var(--text-secondary); }
+.drawer-actions { display: flex; gap: 8px; padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--border); }
 </style>
