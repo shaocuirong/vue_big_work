@@ -1,13 +1,13 @@
 import request from './request'
 
-export function getDisciplineStats() {
-  return request.get('/stats/disciplines')
+export function getDisciplineStats(params) {
+  return request.get('/stats/disciplines', { params })
 }
 
-export function getYearTrends() {
-  return request.get('/stats/year-trends')
+export function getYearTrends(params) {
+  return request.get('/stats/year-trends', { params })
 }
 
-export function getKeywordStats() {
-  return request.get('/stats/keywords')
+export function getKeywordStats(params) {
+  return request.get('/stats/keywords', { params })
 }
