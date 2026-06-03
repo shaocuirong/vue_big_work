@@ -1,27 +1,25 @@
 <template>
-  <el-container>
-    <AppSidebar />
-    <el-container>
-      <AppHeader />
-      <el-main>
-        <router-view />
-      </el-main>
-    </el-container>
-  </el-container>
+  <div class="app-layout">
+    <IconSidebar />
+    <main class="main-area">
+      <router-view />
+    </main>
+  </div>
 </template>
 
 <script setup>
-import AppHeader from './AppHeader.vue'
-import AppSidebar from './AppSidebar.vue'
+import IconSidebar from './IconSidebar.vue'
 </script>
 
 <style scoped>
-.el-container {
+.app-layout {
+  display: flex;
   height: 100vh;
 }
-.el-main {
-  background: #f5f7fa;
-  padding: 20px;
+
+.main-area {
+  flex: 1;
   overflow-y: auto;
+  padding: 24px;
 }
 </style>
