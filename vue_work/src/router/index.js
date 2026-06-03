@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
 
 const routes = [
   {
@@ -16,7 +17,7 @@ const routes = [
     path: '/papers/new',
     name: 'PaperCreate',
     component: () => import('@/views/PaperForm.vue'),
-    meta: { title: '提交论文', mode: 'create' },
+    meta: { title: '提交论文', mode: 'create', requiresAuth: true },
   },
   {
     path: '/papers/:id',
@@ -28,7 +29,7 @@ const routes = [
     path: '/papers/:id/edit',
     name: 'PaperEdit',
     component: () => import('@/views/PaperForm.vue'),
-    meta: { title: '编辑论文', mode: 'edit' },
+    meta: { title: '编辑论文', mode: 'edit', requiresAuth: true },
   },
   {
     path: '/knowledge',
@@ -46,7 +47,19 @@ const routes = [
     path: '/mylib',
     name: 'PersonalLib',
     component: () => import('@/views/PersonalLib.vue'),
-    meta: { title: '个人知识库' },
+    meta: { title: '个人知识库', requiresAuth: true },
+  },
+  {
+    path: '/login',
+    name: 'Login',
+    component: () => import('@/views/LoginPage.vue'),
+    meta: { title: '登录' },
+  },
+  {
+    path: '/register',
+    name: 'Register',
+    component: () => import('@/views/RegisterPage.vue'),
+    meta: { title: '注册' },
   },
 ]
 
@@ -57,6 +70,16 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
   document.title = to.meta.title || '知识星图'
+
+  if (to.meta.requiresAuth) {
+    // Import inside guard to avoid circular dependency
+    const authStore = useAuthStore()
+    if (!authStore.isAuthenticated) {
+      next('/login')
+      return
+    }
+  }
+
   next()
 })
 
