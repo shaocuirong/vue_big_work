@@ -1,0 +1,98 @@
+<h2>配色方案</h2>
+<p class="subtitle">极简现代 + 图标侧栏 — 选一个配色方向</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>纯白 + 灰阶 + 一点蓝</h3>
+      <p>经典极简。白底黑字，灰色边框和分割线，蓝色仅用于链接和主按钮。参考 Notion / Linear。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>暖白 + 深灰 + 墨绿点缀</h3>
+      <p>更温暖。米白背景、深灰文字、墨绿色强调。像高端纸质刊物，适合学术氛围。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>浅灰底 + 黑 + 紫色渐变</h3>
+      <p>偏科技感。浅灰底色增加层次，黑色文字，渐变紫用于高亮和按钮。参考 Vercel / Stripe。</p>
+    </div>
+  </div>
+</div>
+
+<hr style="margin: 32px 0; border: none; border-top: 1px solid #e5e5e5;">
+
+<h3>配色预览</h3>
+
+<div class="cards" style="grid-template-columns: repeat(3, 1fr);">
+  <div class="card" data-choice="a-card" onclick="toggleSelect(this)" style="overflow:hidden; border-radius:12px;">
+    <div class="card-image" style="padding:0; background:#f5f7fa;">
+      <div style="background:#fff; padding:16px; border-bottom:1px solid #eee;">
+        <span style="font-weight:700; color:#111;">✦ 知识星图</span>
+        <span style="float:right; font-size:12px; color:#999;">论文 > 详情</span>
+      </div>
+      <div style="padding:24px;">
+        <h3 style="color:#111; margin:0;">Attention Is All You Need</h3>
+        <p style="color:#666;">Vaswani et al., 2017</p>
+        <button style="background:#409eff; color:#fff; border:none; padding:8px 20px; border-radius:6px; margin-top:8px;">阅读论文</button>
+      </div>
+      <div style="display:flex; gap:8px; padding:0 24px 24px;">
+        <div style="flex:1; background:#eee; height:4px; border-radius:2px;"></div>
+        <div style="flex:1; background:#ddd; height:4px; border-radius:2px;"></div>
+        <div style="flex:1; background:#eee; height:4px; border-radius:2px;"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>纯白 + 灰阶 + 蓝</h3>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b-card" onclick="toggleSelect(this)" style="overflow:hidden; border-radius:12px;">
+    <div class="card-image" style="padding:0; background:#f2efe9;">
+      <div style="background:#faf8f5; padding:16px; border-bottom:1px solid #e8e4dc;">
+        <span style="font-weight:700; color:#2c2416;">✦ 知识星图</span>
+        <span style="float:right; font-size:12px; color:#8c7a5a;">论文 > 详情</span>
+      </div>
+      <div style="padding:24px;">
+        <h3 style="color:#2c2416; margin:0;">Attention Is All You Need</h3>
+        <p style="color:#6b5f4a;">Vaswani et al., 2017</p>
+        <button style="background:#3d6b4f; color:#fff; border:none; padding:8px 20px; border-radius:6px; margin-top:8px;">阅读论文</button>
+      </div>
+      <div style="display:flex; gap:8px; padding:0 24px 24px;">
+        <div style="flex:1; background:#d5cfc2; height:4px; border-radius:2px;"></div>
+        <div style="flex:1; background:#c4bdaa; height:4px; border-radius:2px;"></div>
+        <div style="flex:1; background:#d5cfc2; height:4px; border-radius:2px;"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>暖白 + 墨绿</h3>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c-card" onclick="toggleSelect(this)" style="overflow:hidden; border-radius:12px;">
+    <div class="card-image" style="padding:0; background:#f0f0f5;">
+      <div style="background:#fff; padding:16px; border-bottom:1px solid #e5e5f0;">
+        <span style="font-weight:700; color:#1a1a2e;">✦ 知识星图</span>
+        <span style="float:right; font-size:12px; color:#888;">论文 > 详情</span>
+      </div>
+      <div style="padding:24px;">
+        <h3 style="color:#1a1a2e; margin:0;">Attention Is All You Need</h3>
+        <p style="color:#555;">Vaswani et al., 2017</p>
+        <button style="background:linear-gradient(135deg, #667eea, #764ba2); color:#fff; border:none; padding:8px 20px; border-radius:6px; margin-top:8px;">阅读论文</button>
+      </div>
+      <div style="display:flex; gap:8px; padding:0 24px 24px;">
+        <div style="flex:1; background:#e8e8f0; height:4px; border-radius:2px;"></div>
+        <div style="flex:1; background:#d0d0e0; height:4px; border-radius:2px;"></div>
+        <div style="flex:1; background:#e8e8f0; height:4px; border-radius:2px;"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>浅灰 + 紫色渐变</h3>
+    </div>
+  </div>
+</div>

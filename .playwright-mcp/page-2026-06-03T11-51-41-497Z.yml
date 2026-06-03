@@ -1,0 +1,24 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - menubar [ref=e5]:
+      - menuitem "知识星图" [ref=e6] [cursor=pointer]:
+        - generic [ref=e8]: 知识星图
+      - menuitem "论文广场" [ref=e9] [cursor=pointer]:
+        - generic [ref=e11]: 论文广场
+      - menuitem "提交论文" [ref=e12] [cursor=pointer]:
+        - generic [ref=e14]: 提交论文
+      - menuitem "学科基础" [ref=e15] [cursor=pointer]:
+        - generic [ref=e17]: 学科基础
+      - menuitem "数据统计" [ref=e18] [cursor=pointer]:
+        - generic [ref=e20]: 数据统计
+      - menuitem "个人知识库" [ref=e21] [cursor=pointer]:
+        - generic [ref=e23]: 个人知识库
+  - generic [ref=e24]:
+    - generic [ref=e25]:
+      - heading "知识星图" [level=2] [ref=e26]
+      - navigation "面包屑" [ref=e27]:
+        - link "首页" [ref=e29]
+      - generic [ref=e30]:
+        - img [ref=e33]
+        - generic [ref=e38]: 未连接
+    - main [ref=e39]

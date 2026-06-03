@@ -1,0 +1,339 @@
+<h2>三处关键更新</h2>
+<p class="subtitle">掌握程度 · 登录注册 · 统计筛选</p>
+
+<!-- === UPDATE 1: Personal Lib with Mastery === -->
+<h3>更新 1 — 个人收藏加入掌握程度</h3>
+<div class="mockup" style="border-radius:12px; overflow:hidden;">
+  <div class="mockup-header">个人收藏 — 每篇论文显示掌握程度 + 进度管理</div>
+  <div class="mockup-body" style="padding:0; background:#faf8f5;">
+    <div style="background:#fff; border-bottom:1px solid #e8e4dc; padding:0 20px; display:flex; gap:0;">
+      <span style="padding:12px 20px; font-size:13px; color:#8c7a5a;">我的提交 (3)</span>
+      <span style="padding:12px 20px; font-size:13px; color:#3d6b4f; border-bottom:2px solid #3d6b4f; font-weight:600;">我的收藏 (5)</span>
+      <span style="padding:12px 20px; font-size:13px; color:#8c7a5a;">阅读笔记 (8)</span>
+    </div>
+
+    <div style="padding:24px;">
+      <!-- List with mastery levels -->
+      <div style="display:flex; flex-direction:column; gap:12px;">
+
+        <!-- Item 1: 已掌握 -->
+        <div style="background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:18px; display:flex; align-items:center; gap:16px;">
+          <div style="flex:1;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <span style="background:#3d6b4f; color:#fff; font-size:10px; padding:2px 8px; border-radius:4px;">CS</span>
+              <strong style="color:#2c2416; font-size:13px;">Attention Is All You Need</strong>
+              <span style="font-size:11px; color:#e6a23c;">★★★★★</span>
+            </div>
+            <span style="font-size:11px; color:#8c7a5a;">Vaswani et al. · 2017</span>
+          </div>
+          <div style="text-align:center;">
+            <select style="padding:6px 12px; border:1px solid #3d6b4f; border-radius:20px; font-size:11px; color:#3d6b4f; background:#e8f0e4; font-weight:600;">
+              <option>未开始</option>
+              <option>阅读中</option>
+              <option>理解中</option>
+              <option selected>已掌握 ✓</option>
+              <option>已应用</option>
+            </select>
+          </div>
+          <span style="font-size:18px; color:#c4bdaa; cursor:pointer;">★</span>
+        </div>
+
+        <!-- Item 2: 阅读中 -->
+        <div style="background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:18px; display:flex; align-items:center; gap:16px;">
+          <div style="flex:1;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <span style="background:#e6a23c; color:#fff; font-size:10px; padding:2px 8px; border-radius:4px;">Physics</span>
+              <strong style="color:#2c2416; font-size:13px;">Quantum Error Correction</strong>
+            </div>
+            <span style="font-size:11px; color:#8c7a5a;">Nielsen & Chuang · 2023</span>
+            <!-- Progress bar -->
+            <div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
+              <div style="flex:1; background:#e8e4dc; height:4px; border-radius:2px; max-width:160px;">
+                <div style="background:#e6a23c; width:45%; height:100%; border-radius:2px;"></div>
+              </div>
+              <span style="font-size:10px; color:#e6a23c;">45%</span>
+            </div>
+          </div>
+          <select style="padding:6px 12px; border:1px solid #e6a23c; border-radius:20px; font-size:11px; color:#e6a23c; background:#fef6e8; font-weight:600;">
+            <option>未开始</option>
+            <option selected>阅读中</option>
+            <option>理解中</option>
+            <option>已掌握</option>
+            <option>已应用</option>
+          </select>
+          <span style="font-size:18px; color:#e6a23c; cursor:pointer;">★</span>
+        </div>
+
+        <!-- Item 3: 已应用 -->
+        <div style="background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:18px; display:flex; align-items:center; gap:16px;">
+          <div style="flex:1;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <span style="background:#3d6b4f; color:#fff; font-size:10px; padding:2px 8px; border-radius:4px;">CS</span>
+              <strong style="color:#2c2416; font-size:13px;">Deep Residual Learning</strong>
+              <span style="font-size:11px; color:#e6a23c;">★★★★★</span>
+            </div>
+            <span style="font-size:11px; color:#8c7a5a;">He et al. · 2016</span>
+          </div>
+          <select style="padding:6px 12px; border:1px solid #3d6b4f; border-radius:20px; font-size:11px; color:#3d6b4f; background:#e8f0e4; font-weight:600;">
+            <option>未开始</option>
+            <option>阅读中</option>
+            <option>理解中</option>
+            <option>已掌握</option>
+            <option selected>已应用 ✓✓</option>
+          </select>
+          <span style="font-size:18px; color:#e6a23c; cursor:pointer;">★</span>
+        </div>
+
+        <!-- Item 4: 未开始 -->
+        <div style="background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:18px; display:flex; align-items:center; gap:16px; opacity:0.7;">
+          <div style="flex:1;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <span style="background:#8c7a5a; color:#fff; font-size:10px; padding:2px 8px; border-radius:4px;">Math</span>
+              <strong style="color:#2c2416; font-size:13px;">Poincare Conjecture</strong>
+            </div>
+            <span style="font-size:11px; color:#8c7a5a;">Perelman · 2003</span>
+          </div>
+          <select style="padding:6px 12px; border:1px solid #c4bdaa; border-radius:20px; font-size:11px; color:#8c7a5a; font-weight:600;">
+            <option selected>未开始</option>
+            <option>阅读中</option>
+            <option>理解中</option>
+            <option>已掌握</option>
+            <option>已应用</option>
+          </select>
+          <span style="font-size:18px; color:#c4bdaa; cursor:pointer;">☆</span>
+        </div>
+
+        <!-- Item 5: 理解中 -->
+        <div style="background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:18px; display:flex; align-items:center; gap:16px;">
+          <div style="flex:1;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <span style="background:#5b8c5a; color:#fff; font-size:10px; padding:2px 8px; border-radius:4px;">Bio</span>
+              <strong style="color:#2c2416; font-size:13px;">CRISPR-Cas9 Mechanisms</strong>
+              <span style="font-size:11px; color:#e6a23c;">★★★★★</span>
+            </div>
+            <span style="font-size:11px; color:#8c7a5a;">Doudna & Charpentier · 2020</span>
+          </div>
+          <select style="padding:6px 12px; border:1px solid #5b8c5a; border-radius:20px; font-size:11px; color:#5b8c5a; background:#e8f0e4; font-weight:600;">
+            <option>未开始</option>
+            <option>阅读中</option>
+            <option selected>理解中</option>
+            <option>已掌握</option>
+            <option>已应用</option>
+          </select>
+          <span style="font-size:18px; color:#e6a23c; cursor:pointer;">★</span>
+        </div>
+      </div>
+
+      <!-- Mastery summary -->
+      <div style="margin-top:20px; display:flex; gap:16px;">
+        <div style="flex:1; background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:16px; text-align:center;">
+          <div style="font-size:24px; font-weight:700; color:#3d6b4f;">2</div>
+          <div style="font-size:11px; color:#8c7a5a;">已掌握/已应用</div>
+        </div>
+        <div style="flex:1; background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:16px; text-align:center;">
+          <div style="font-size:24px; font-weight:700; color:#e6a23c;">2</div>
+          <div style="font-size:11px; color:#8c7a5a;">进行中</div>
+        </div>
+        <div style="flex:1; background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:16px; text-align:center;">
+          <div style="font-size:24px; font-weight:700; color:#8c7a5a;">1</div>
+          <div style="font-size:11px; color:#8c7a5a;">未开始</div>
+        </div>
+        <div style="flex:1; background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:16px; text-align:center;">
+          <div style="font-size:24px; font-weight:700; color:#3d6b4f;">40%</div>
+          <div style="font-size:11px; color:#8c7a5a;">整体掌握率</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- === UPDATE 2: Login/Register === -->
+<h3 style="margin-top: 32px;">更新 2 — 用户登录/注册界面</h3>
+<div class="split">
+  <div class="mockup" style="flex:1; border-radius:12px; overflow:hidden;">
+    <div class="mockup-header">登录</div>
+    <div class="mockup-body" style="padding:32px; background:#faf8f5; min-height:350px; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+      <div style="text-align:center; margin-bottom:32px;">
+        <h2 style="color:#2c2416; font-size:22px; margin:0;">知识星图</h2>
+        <p style="color:#8c7a5a; font-size:13px; margin:4px 0 0;">欢迎回来，继续你的知识探索</p>
+      </div>
+      <div style="width:100%; max-width:320px;">
+        <div style="margin-bottom:16px;">
+          <label style="display:block; font-size:11px; color:#6b5f4a; font-weight:600; margin-bottom:6px;">邮箱</label>
+          <input placeholder="your@email.com" style="width:100%; padding:10px 14px; border:1px solid #e8e4dc; border-radius:8px; font-size:13px; background:#fff;">
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-size:11px; color:#6b5f4a; font-weight:600; margin-bottom:6px;">密码</label>
+          <input type="password" placeholder="••••••••" style="width:100%; padding:10px 14px; border:1px solid #e8e4dc; border-radius:8px; font-size:13px; background:#fff;">
+        </div>
+        <button style="width:100%; background:#3d6b4f; color:#fff; border:none; padding:12px; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer;">登 录</button>
+        <p style="text-align:center; font-size:12px; color:#8c7a5a; margin-top:16px;">还没有账号？<span style="color:#3d6b4f; cursor:pointer;">立即注册</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup" style="flex:1; border-radius:12px; overflow:hidden;">
+    <div class="mockup-header">注册</div>
+    <div class="mockup-body" style="padding:32px; background:#faf8f5; min-height:350px; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+      <div style="text-align:center; margin-bottom:32px;">
+        <h2 style="color:#2c2416; font-size:22px; margin:0;">创建账号</h2>
+        <p style="color:#8c7a5a; font-size:13px; margin:4px 0 0;">加入知识星图，构建你的学术宇宙</p>
+      </div>
+      <div style="width:100%; max-width:320px;">
+        <div style="margin-bottom:14px;">
+          <label style="display:block; font-size:11px; color:#6b5f4a; font-weight:600; margin-bottom:6px;">用户名</label>
+          <input placeholder="你的昵称" style="width:100%; padding:10px 14px; border:1px solid #e8e4dc; border-radius:8px; font-size:13px; background:#fff;">
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="display:block; font-size:11px; color:#6b5f4a; font-weight:600; margin-bottom:6px;">邮箱</label>
+          <input placeholder="your@email.com" style="width:100%; padding:10px 14px; border:1px solid #e8e4dc; border-radius:8px; font-size:13px; background:#fff;">
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-size:11px; color:#6b5f4a; font-weight:600; margin-bottom:6px;">密码</label>
+          <input type="password" placeholder="至少 6 位" style="width:100%; padding:10px 14px; border:1px solid #e8e4dc; border-radius:8px; font-size:13px; background:#fff;">
+        </div>
+        <button style="width:100%; background:#3d6b4f; color:#fff; border:none; padding:12px; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer;">注 册</button>
+        <p style="text-align:center; font-size:12px; color:#8c7a5a; margin-top:16px;">已有账号？<span style="color:#3d6b4f; cursor:pointer;">去登录</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- === UPDATE 3: Stats with Filter === -->
+<h3 style="margin-top: 32px;">更新 3 — 统计页增加筛选</h3>
+<div class="mockup" style="border-radius:12px; overflow:hidden;">
+  <div class="mockup-header">统计仪表盘 — 支持按学科/年份/重要度筛选</div>
+  <div class="mockup-body" style="padding:0; background:#faf8f5;">
+    <!-- Filter bar -->
+    <div style="background:#fff; border-bottom:1px solid #e8e4dc; padding:14px 20px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <span style="font-size:11px; color:#8c7a5a; font-weight:600;">数据范围:</span>
+      <select style="padding:6px 10px; border:1px solid #e8e4dc; border-radius:6px; font-size:11px; color:#6b5f4a; background:#faf8f5;">
+        <option>全部学科</option>
+        <option>Computer Science</option>
+        <option>Physics</option>
+      </select>
+      <span style="font-size:11px; color:#c4bdaa;">|</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <span style="font-size:11px; color:#8c7a5a;">年份:</span>
+        <span style="font-size:11px; background:#f0ebe0; padding:4px 8px; border-radius:4px;">2014</span>
+        <span style="font-size:11px; color:#c4bdaa;">—</span>
+        <span style="font-size:11px; background:#f0ebe0; padding:4px 8px; border-radius:4px;">2026</span>
+      </div>
+      <span style="font-size:11px; color:#c4bdaa;">|</span>
+      <select style="padding:6px 10px; border:1px solid #e8e4dc; border-radius:6px; font-size:11px; color:#6b5f4a; background:#faf8f5;">
+        <option>全部重要度</option>
+        <option>≥ ★★★</option>
+        <option>≥ ★★★★</option>
+        <option>★★★★★</option>
+      </select>
+      <span style="margin-left:auto; font-size:11px; color:#3d6b4f; cursor:pointer;">重置</span>
+    </div>
+
+    <div style="padding:20px;">
+      <!-- Summary row -->
+      <div style="display:flex; gap:16px; margin-bottom:20px;">
+        <div style="flex:1; background:#fff; border:1px solid #e8e4dc; border-radius:8px; padding:14px; text-align:center;">
+          <div style="font-size:20px; font-weight:700; color:#3d6b4f;">85</div>
+          <div style="font-size:11px; color:#8c7a5a;">筛选后论文数</div>
+        </div>
+        <div style="flex:1; background:#fff; border:1px solid #e8e4dc; border-radius:8px; padding:14px; text-align:center;">
+          <div style="font-size:20px; font-weight:700; color:#e6a23c;">4</div>
+          <div style="font-size:11px; color:#8c7a5a;">涉及学科</div>
+        </div>
+        <div style="flex:1; background:#fff; border:1px solid #e8e4dc; border-radius:8px; padding:14px; text-align:center;">
+          <div style="font-size:20px; font-weight:700; color:#5b8c5a;">2017</div>
+          <div style="font-size:11px; color:#8c7a5a;">高峰年份</div>
+        </div>
+        <div style="flex:1; background:#fff; border:1px solid #e8e4dc; border-radius:8px; padding:14px; text-align:center;">
+          <div style="font-size:20px; font-weight:700; color:#8c7a5a;">32</div>
+          <div style="font-size:11px; color:#8c7a5a;">热门关键词</div>
+        </div>
+      </div>
+
+      <!-- Charts (same as before but with filtered data) -->
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+        <div style="background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:20px;">
+          <h4 style="color:#2c2416; font-size:14px; margin:0 0 16px;">学科分布 (已筛选)</h4>
+          <div style="display:flex; align-items:center; gap:20px;">
+            <svg width="140" height="140" viewBox="0 0 140 140">
+              <circle cx="70" cy="70" r="55" fill="none" stroke="#e8e4dc" stroke-width="20"/>
+              <circle cx="70" cy="70" r="55" fill="none" stroke="#3d6b4f" stroke-width="20" stroke-dasharray="210 500" stroke-dashoffset="0" transform="rotate(-90 70 70)"/>
+              <circle cx="70" cy="70" r="55" fill="none" stroke="#e6a23c" stroke-width="20" stroke-dasharray="100 500" stroke-dashoffset="-210" transform="rotate(-90 70 70)"/>
+              <circle cx="70" cy="70" r="55" fill="none" stroke="#5b8c5a" stroke-width="20" stroke-dasharray="85 500" stroke-dashoffset="-310" transform="rotate(-90 70 70)"/>
+              <circle cx="70" cy="70" r="55" fill="none" stroke="#8c7a5a" stroke-width="20" stroke-dasharray="50 500" stroke-dashoffset="-395" transform="rotate(-90 70 70)"/>
+            </svg>
+            <div style="display:flex; flex-direction:column; gap:4px; font-size:11px;">
+              <div style="color:#3d6b4f;">CS · 38篇 (45%)</div>
+              <div style="color:#e6a23c;">Physics · 18篇 (21%)</div>
+              <div style="color:#5b8c5a;">Biology · 15篇 (18%)</div>
+              <div style="color:#8c7a5a;">Math · 9篇 (11%)</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:20px;">
+          <h4 style="color:#2c2416; font-size:14px; margin:0 0 16px;">年度趋势 (已筛选)</h4>
+          <div style="display:flex; align-items:flex-end; gap:10px; height:140px;">
+            <div style="flex:1; text-align:center;"><div style="background:linear-gradient(0deg, #3d6b4f, #5b8c5a); height:35px; border-radius:4px 4px 0 0;"></div><span style="font-size:9px; color:#8c7a5a;">2020</span></div>
+            <div style="flex:1; text-align:center;"><div style="background:linear-gradient(0deg, #3d6b4f, #5b8c5a); height:65px; border-radius:4px 4px 0 0;"></div><span style="font-size:9px; color:#8c7a5a;">2021</span></div>
+            <div style="flex:1; text-align:center;"><div style="background:linear-gradient(0deg, #3d6b4f, #5b8c5a); height:90px; border-radius:4px 4px 0 0;"></div><span style="font-size:9px; color:#8c7a5a;">2022</span></div>
+            <div style="flex:1; text-align:center;"><div style="background:linear-gradient(0deg, #3d6b4f, #5b8c5a); height:110px; border-radius:4px 4px 0 0;"></div><span style="font-size:9px; color:#8c7a5a;">2023</span></div>
+            <div style="flex:1; text-align:center;"><div style="background:linear-gradient(0deg, #3d6b4f, #5b8c5a); height:85px; border-radius:4px 4px 0 0;"></div><span style="font-size:9px; color:#8c7a5a;">2024</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- Tag cloud -->
+      <div style="background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:20px; margin-top:16px;">
+        <h4 style="color:#2c2416; font-size:14px; margin:0 0 12px;">关键词 (已筛选)</h4>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center;">
+          <span style="font-size:24px; color:#3d6b4f; font-weight:700;">deep learning</span>
+          <span style="font-size:20px; color:#5b8c5a;">NLP</span>
+          <span style="font-size:18px; color:#e6a23c;">quantum</span>
+          <span style="font-size:16px; color:#3d6b4f;">CRISPR</span>
+          <span style="font-size:14px; color:#8c7a5a;">transformer</span>
+          <span style="font-size:13px; color:#5b8c5a;">attention</span>
+          <span style="font-size:12px; color:#3d6b4f;">GAN</span>
+          <span style="font-size:12px; color:#e6a23c;">neural</span>
+          <span style="font-size:11px; color:#8c7a5a;">gene</span>
+          <span style="font-size:11px; color:#5b8c5a;">CNN</span>
+        </div>
+        <p style="font-size:10px; color:#c4bdaa; text-align:center; margin-top:8px;">数据范围: CS + Physics + Biology + Math | 2020-2024 | ≥★★★</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr style="margin: 32px 0; border: none; border-top: 1px solid #e5e5e5;">
+
+<h3>三处更新总结</h3>
+
+<div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:16px;">
+  <div style="background:#fff; border:1px solid #e8e4dc; border-radius:8px; padding:16px;">
+    <h4 style="margin:0 0 8px; color:#3d6b4f; font-size:14px;">📚 掌握程度</h4>
+    <ul style="margin:0; padding-left:16px; font-size:12px; color:#6b5f4a; line-height:1.8;">
+      <li>五级进度: 未开始 → 阅读中 → 理解中 → 已掌握 → 已应用</li>
+      <li>收藏列表内联切换状态</li>
+      <li>阅读进度条</li>
+      <li>顶部掌握率统计卡片</li>
+      <li>CRUD: 新增收藏/修改掌握度/删除收藏</li>
+    </ul>
+  </div>
+  <div style="background:#fff; border:1px solid #e8e4dc; border-radius:8px; padding:16px;">
+    <h4 style="margin:0 0 8px; color:#3d6b4f; font-size:14px;">🔐 登录注册</h4>
+    <ul style="margin:0; padding-left:16px; font-size:12px; color:#6b5f4a; line-height:1.8;">
+      <li>登录页: 邮箱 + 密码</li>
+      <li>注册页: 用户名 + 邮箱 + 密码</li>
+      <li>表单校验 (ElementPlus rules)</li>
+      <li>独立路由: /login, /register</li>
+      <li>登录后存储 token，跳转首页</li>
+    </ul>
+  </div>
+  <div style="background:#fff; border:1px solid #e8e4dc; border-radius:8px; padding:16px;">
+    <h4 style="margin:0 0 8px; color:#3d6b4f; font-size:14px;">📊 统计筛选</h4>
+    <ul style="margin:0; padding-left:16px; font-size:12px; color:#6b5f4a; line-height:1.8;">
+      <li>学科/年份/重要度 三联动筛选</li>
+      <li>筛选后动态更新所有图表</li>
+      <li>顶部摘要数字随筛选变化</li>
+      <li>底部显示当前数据范围</li>
+    </ul>
+  </div>
+</div>

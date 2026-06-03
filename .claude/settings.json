@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git commit -m ' *)",
+      "Bash(mysql -u root -p2580126 -e \"DROP DATABASE IF EXISTS knowledge_star_map; CREATE DATABASE knowledge_star_map DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;\")",
+      "Bash(git -C 'e:\\\\github_code\\\\vue\\\\final_work' add fast_api/app/seed.py)",
+      "Bash(git -C 'e:\\\\github_code\\\\vue\\\\final_work' commit -m \"fix: add user_id to seed ReadingNote insertions\")",
+      "Bash(curl -s http://localhost:8000/api/v1/papers?page_size=1)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(f'API OK: {d[\\\\\"total\\\\\"]} papers'\\)\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173)",
+      "Bash(curl -s 'http://localhost:8000/api/v1/graph/relations')",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(f'Graph API: {len\\(d[\\\\\"nodes\\\\\"]\\)} nodes, {len\\(d[\\\\\"links\\\\\"]\\)} links'\\)\")",
+      "Bash(git -C 'e:\\\\github_code\\\\vue\\\\final_work' log --oneline -12)",
+      "Bash(git -C 'e:\\\\github_code\\\\vue\\\\final_work' push origin v1.0.0)",
+      "Bash(git -C 'e:\\\\github_code\\\\vue\\\\final_work' merge v1.0.0)",
+      "Bash(git -C 'e:\\\\github_code\\\\vue\\\\final_work' push origin main)"
+    ]
+  }
+}

@@ -1,0 +1,207 @@
+<h2>3D 力导向关系图 — 预览</h2>
+<p class="subtitle">Three.js 渲染 · 可旋转缩放 · 左侧筛选面板不动</p>
+
+<div class="mockup" style="overflow:hidden; border-radius:12px;">
+  <div class="mockup-header">3D 知识星图 — 论文关联空间可视化</div>
+  <div class="mockup-body" style="padding:0; display:flex; height:550px;">
+
+    <!-- LEFT: Filter Panel (identical to before, 2D, fixed) -->
+    <div style="width:200px; background:#fff; border-right:1px solid #e8e4dc; padding:20px 16px; display:flex; flex-direction:column; gap:0; z-index:2;">
+      <div style="margin-bottom:16px;">
+        <input class="mock-input" placeholder="搜索论文..." style="width:100%; padding:8px 10px; font-size:12px; border:1px solid #e8e4dc; border-radius:6px; background:#faf8f5;">
+      </div>
+      <div style="margin-bottom:20px;">
+        <h4 style="margin:0 0 12px; color:#2c2416; font-size:13px; font-weight:600;">学科分类</h4>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <label style="font-size:12px; color:#6b5f4a; display:flex; align-items:center; gap:6px;"><span style="width:14px; height:14px; background:#3d6b4f; border-radius:3px; display:inline-block; flex-shrink:0;"></span> Computer Science <span style="margin-left:auto; color:#8c7a5a; font-size:10px;">45</span></label>
+          <label style="font-size:12px; color:#6b5f4a; display:flex; align-items:center; gap:6px;"><span style="width:14px; height:14px; background:#e6a23c; border-radius:3px; display:inline-block; flex-shrink:0;"></span> Physics <span style="margin-left:auto; color:#8c7a5a; font-size:10px;">23</span></label>
+          <label style="font-size:12px; color:#6b5f4a; display:flex; align-items:center; gap:6px;"><span style="width:14px; height:14px; background:#5b8c5a; border-radius:3px; display:inline-block; flex-shrink:0;"></span> Biology <span style="margin-left:auto; color:#8c7a5a; font-size:10px;">18</span></label>
+          <label style="font-size:12px; color:#c4bdaa; display:flex; align-items:center; gap:6px;"><span style="width:14px; height:14px; background:#e8e4dc; border-radius:3px; display:inline-block; flex-shrink:0;"></span> Mathematics <span style="margin-left:auto; color:#c4bdaa; font-size:10px;">15</span></label>
+        </div>
+      </div>
+      <div style="height:1px; background:#e8e4dc; margin-bottom:20px;"></div>
+      <div style="margin-bottom:20px;">
+        <h4 style="margin:0 0 12px; color:#2c2416; font-size:13px; font-weight:600;">关联类型</h4>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <label style="font-size:12px; color:#6b5f4a;"><span style="width:18px; height:2px; background:#3d6b4f; display:inline-block; vertical-align:middle; margin-right:8px;"></span>引用关系</label>
+          <label style="font-size:12px; color:#6b5f4a;"><span style="width:18px; height:2px; background:#e6a23c; display:inline-block; vertical-align:middle; margin-right:8px; border-top:2px dashed #e6a23c;"></span>共同引用</label>
+          <label style="font-size:12px; color:#6b5f4a;"><span style="width:18px; height:2px; background:#8c7a5a; display:inline-block; vertical-align:middle; margin-right:8px; border-top:2px dotted #8c7a5a;"></span>同关键词</label>
+        </div>
+      </div>
+      <button style="width:100%; background:#3d6b4f; color:#fff; border:none; padding:10px; border-radius:6px; font-size:13px; font-weight:600; cursor:pointer; margin-top:auto;">应用筛选</button>
+    </div>
+
+    <!-- RIGHT: 3D Scene (isometric perspective mockup) -->
+    <div style="flex:1; position:relative; overflow:hidden; background: radial-gradient(ellipse at center, #f5f2ec 0%, #e8e4dc 100%);">
+
+      <!-- 3D perspective floor grid -->
+      <div style="position:absolute; bottom:-20px; left:50%; transform:translateX(-50%) rotateX(60deg); width:600px; height:400px; background:
+        linear-gradient(90deg, rgba(61,107,79,0.06) 0px, rgba(61,107,79,0.06) 1px, transparent 1px, transparent 50px),
+        linear-gradient(0deg, rgba(61,107,79,0.06) 0px, rgba(61,107,79,0.06) 1px, transparent 1px, transparent 50px);
+        background-size: 50px 50px;
+        transform-origin: center bottom;
+        perspective: 800px;
+        pointer-events: none;">
+      </div>
+
+      <!-- 3D Nodes - arranged in depth layers -->
+      <!-- BACK layer (smaller, further) -->
+      <div style="position:absolute; top:60px; left:180px; width:38px; height:38px; border-radius:50%; background: radial-gradient(circle at 35% 35%, #8ab88a, #3d6b4f); box-shadow: 0 2px 8px rgba(61,107,79,0.25); display:flex; align-items:center; justify-content:center; opacity:0.7; transform:scale(0.85);">
+        <span style="color:#fff; font-size:8px; font-weight:600;">LSTM</span>
+      </div>
+      <div style="position:absolute; top:40px; left:480px; width:42px; height:42px; border-radius:50%; background: radial-gradient(circle at 35% 35%, #d4a84b, #e6a23c); box-shadow: 0 2px 10px rgba(230,162,60,0.25); display:flex; align-items:center; justify-content:center; opacity:0.75; transform:scale(0.85);">
+        <span style="color:#fff; font-size:9px; font-weight:600;">Quantum</span>
+      </div>
+      <div style="position:absolute; top:120px; left:600px; width:36px; height:36px; border-radius:50%; background: radial-gradient(circle at 35% 35%, #b8a890, #8c7a5a); box-shadow: 0 2px 6px rgba(140,122,90,0.25); display:flex; align-items:center; justify-content:center; opacity:0.7; transform:scale(0.8);">
+        <span style="color:#fff; font-size:8px;">Philosophy</span>
+      </div>
+
+      <!-- MID layer -->
+      <div style="position:absolute; top:160px; left:120px; width:48px; height:48px; border-radius:50%; background: radial-gradient(circle at 35% 35%, #7ab87a, #3d6b4f); box-shadow: 0 3px 14px rgba(61,107,79,0.3); display:flex; align-items:center; justify-content:center; opacity:0.85;">
+        <span style="color:#fff; font-size:10px; font-weight:600;">ResNet</span>
+      </div>
+      <div style="position:absolute; top:90px; left:300px; width:52px; height:52px; border-radius:50%; background: radial-gradient(circle at 35% 35%, #d4a84b, #b8860b); box-shadow: 0 3px 16px rgba(184,134,11,0.35); display:flex; align-items:center; justify-content:center; opacity:0.85;">
+        <span style="color:#fff; font-size:10px; font-weight:600;">GPT-3</span>
+      </div>
+      <div style="position:absolute; top:200px; left:500px; width:46px; height:46px; border-radius:50%; background: radial-gradient(circle at 35% 35%, #7ab87a, #3d6b4f); box-shadow: 0 3px 12px rgba(61,107,79,0.3); display:flex; align-items:center; justify-content:center; opacity:0.85;">
+        <span style="color:#fff; font-size:9px; font-weight:600;">AlphaGo</span>
+      </div>
+      <div style="position:absolute; top:260px; left:200px; width:44px; height:44px; border-radius:50%; background: radial-gradient(circle at 35% 35%, #b8a890, #8c7a5a); box-shadow: 0 3px 12px rgba(140,122,90,0.3); display:flex; align-items:center; justify-content:center; opacity:0.8;">
+        <span style="color:#fff; font-size:9px;">GAN</span>
+      </div>
+
+      <!-- FRONT layer (larger, closer) — centerpiece -->
+      <div style="position:absolute; top:115px; left:340px; width:78px; height:78px; border-radius:50%; background: radial-gradient(circle at 30% 30%, #5b8c5a, #2d5a3d); box-shadow: 0 8px 32px rgba(61,107,79,0.5), 0 0 0 4px rgba(61,107,79,0.1); display:flex; align-items:center; justify-content:center; z-index:3; flex-direction:column;">
+        <span style="color:#fff; font-size:11px; font-weight:700; text-align:center; line-height:1.2;">Attention<br>Is All You<br>Need</span>
+      </div>
+
+      <!-- Front layer other nodes -->
+      <div style="position:absolute; top:220px; left:420px; width:50px; height:50px; border-radius:50%; background: radial-gradient(circle at 35% 35%, #7ab87a, #3d6b4f); box-shadow: 0 4px 18px rgba(61,107,79,0.35); display:flex; align-items:center; justify-content:center; z-index:2;">
+        <span style="color:#fff; font-size:10px; font-weight:600;">BERT</span>
+      </div>
+      <div style="position:absolute; top:50px; left:420px; width:46px; height:46px; border-radius:50%; background: radial-gradient(circle at 35% 35%, #d4a84b, #b8860b); box-shadow: 0 4px 16px rgba(184,134,11,0.35); display:flex; align-items:center; justify-content:center; z-index:2;">
+        <span style="color:#fff; font-size:10px; font-weight:600;">ViT</span>
+      </div>
+
+      <!-- 3D Connection lines (SVG with isometric feel) -->
+      <svg width="100%" height="100%" style="position:absolute; top:0; left:0; z-index:1;">
+        <!-- From center (Transformer) to others -->
+        <line x1="379" y1="154" x2="168" y2="184" stroke="#3d6b4f" stroke-width="2" opacity="0.5"/>
+        <text x="240" y="160" fill="#3d6b4f" font-size="9" font-weight="500">引用</text>
+
+        <line x1="379" y1="154" x2="350" y2="116" stroke="#3d6b4f" stroke-width="1.5" opacity="0.45"/>
+        <text x="340" y="130" fill="#3d6b4f" font-size="9">引用</text>
+
+        <line x1="379" y1="193" x2="445" y2="245" stroke="#3d6b4f" stroke-width="1.5" opacity="0.45"/>
+        <text x="420" y="230" fill="#3d6b4f" font-size="9">引用</text>
+
+        <line x1="379" y1="154" x2="466" y2="85" stroke="#e6a23c" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.45"/>
+        <text x="430" y="110" fill="#e6a23c" font-size="9">共引</text>
+
+        <line x1="379" y1="154" x2="338" y2="100" stroke="#e6a23c" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.45"/>
+        <text x="320" y="120" fill="#e6a23c" font-size="9">共引</text>
+
+        <line x1="379" y1="154" x2="546" y2="216" stroke="#8c7a5a" stroke-width="1" stroke-dasharray="3,3" opacity="0.4"/>
+        <text x="460" y="195" fill="#8c7a5a" font-size="9">同关键词</text>
+
+        <line x1="379" y1="154" x2="220" y2="70" stroke="#8c7a5a" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+        <text x="270" y="95" fill="#8c7a5a" font-size="9">同关键词</text>
+
+        <!-- Between other nodes -->
+        <line x1="168" y1="184" x2="244" y2="282" stroke="#8c7a5a" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+        <line x1="546" y1="216" x2="466" y2="85" stroke="#3d6b4f" stroke-width="1" opacity="0.35"/>
+        <line x1="466" y1="85" x2="634" y2="136" stroke="#e6a23c" stroke-width="1" stroke-dasharray="5,3" opacity="0.3"/>
+      </svg>
+
+      <!-- 3D orbit controls indicator -->
+      <div style="position:absolute; bottom:16px; right:16px; display:flex; gap:8px; z-index:5;">
+        <span style="background:rgba(255,255,255,0.9); border:1px solid #e8e4dc; width:32px; height:32px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:16px; color:#3d6b4f; box-shadow: 0 1px 4px rgba(0,0,0,0.06); cursor:pointer;" title="旋转">↻</span>
+        <span style="background:rgba(255,255,255,0.9); border:1px solid #e8e4dc; width:32px; height:32px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:16px; color:#3d6b4f; box-shadow: 0 1px 4px rgba(0,0,0,0.06); cursor:pointer;" title="缩放">⊕</span>
+        <span style="background:rgba(255,255,255,0.9); border:1px solid #e8e4dc; width:32px; height:32px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:14px; color:#3d6b4f; box-shadow: 0 1px 4px rgba(0,0,0,0.06); cursor:pointer;" title="重置视角">⌂</span>
+      </div>
+
+      <!-- Stats cards top-right -->
+      <div style="position:absolute; top:16px; right:16px; display:flex; gap:10px; z-index:5;">
+        <div style="background:rgba(255,255,255,0.9); border:1px solid #e8e4dc; border-radius:8px; padding:6px 14px; text-align:center; backdrop-filter: blur(8px);">
+          <div style="font-size:18px; font-weight:700; color:#3d6b4f;">12</div>
+          <div style="font-size:10px; color:#8c7a5a;">3D 节点</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.9); border:1px solid #e8e4dc; border-radius:8px; padding:6px 14px; text-align:center; backdrop-filter: blur(8px);">
+          <div style="font-size:18px; font-weight:700; color:#e6a23c;">15</div>
+          <div style="font-size:10px; color:#8c7a5a;">空间连线</div>
+        </div>
+      </div>
+
+      <!-- Tooltip floating -->
+      <div style="position:absolute; top:20px; right:120px; background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:14px; width:210px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); z-index:10;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+          <span style="background:#3d6b4f; color:#fff; font-size:10px; padding:2px 8px; border-radius:4px;">CS</span>
+          <span style="font-size:12px; color:#e6a23c;">★★★★★</span>
+        </div>
+        <strong style="color:#2c2416; font-size:13px;">Attention Is All You Need</strong>
+        <p style="color:#6b5f4a; font-size:11px; margin:4px 0;">Vaswani et al., 2017</p>
+        <div style="margin-top:8px; padding-top:8px; border-top:1px solid #f0ebe0;">
+          <div style="font-size:11px; color:#6b5f4a; margin-bottom:4px;"><strong>空间关联:</strong></div>
+          <div style="font-size:10px; color:#8c7a5a; display:flex; flex-direction:column; gap:2px;">
+            <span style="color:#3d6b4f;">→ 引用: ResNet</span>
+            <span style="color:#3d6b4f;">→ 引用: GPT-3, BERT</span>
+            <span style="color:#e6a23c;">⇄ 共引: ViT</span>
+            <span style="color:#8c7a5a;">≈ 同关键词: AlphaGo</span>
+          </div>
+        </div>
+        <button style="margin-top:8px; background:#3d6b4f; color:#fff; border:none; padding:6px 12px; border-radius:4px; font-size:11px; cursor:pointer; width:100%;">查看详情 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr style="margin: 28px 0; border: none; border-top: 1px solid #e5e5e5;">
+
+<h3>2D vs 3D 对比</h3>
+
+<div class="split">
+  <div class="mockup" style="flex:1;">
+    <div class="mockup-header">2D 力导向图</div>
+    <div class="mockup-body" style="padding:16px;">
+      <div class="pros-cons">
+        <div class="pros"><h4>优势</h4>
+          <ul>
+            <li>性能开销低</li>
+            <li>交互直观简单</li>
+            <li>ECharts 即可实现</li>
+            <li>移动端友好</li>
+          </ul>
+        </div>
+        <div class="cons"><h4>局限</h4>
+          <ul>
+            <li>大量节点会拥挤</li>
+            <li>缺乏视觉冲击力</li>
+            <li>连线交叉难以辨认</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mockup" style="flex:1;">
+    <div class="mockup-header">3D 空间图 (Three.js)</div>
+    <div class="mockup-body" style="padding:16px;">
+      <div class="pros-cons">
+        <div class="pros"><h4>优势</h4>
+          <ul>
+            <li>深度空间容纳更多节点</li>
+            <li>旋转可看清交叉连线</li>
+            <li>视觉冲击力强</li>
+            <li>粒子/光晕效果增强氛围</li>
+          </ul>
+        </div>
+        <div class="cons"><h4>局限</h4>
+          <ul>
+            <li>Three.js 较重</li>
+            <li>需要 OrbitControls</li>
+            <li>移动端性能需优化</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

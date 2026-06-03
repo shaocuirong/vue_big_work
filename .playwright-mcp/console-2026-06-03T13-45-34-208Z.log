@@ -1,0 +1,29 @@
+[     230ms] [WARNING] Invalid prop: type check failed for prop "value". Expected String | Number | Boolean | Object, got Null  null at <ElOption>
+at <ElOptions>
+at <ElScrollbar>
+at <ElSelectDropdown>
+at <ElFocusTrap>
+at <ElPopperContent>
+at <BaseTransition>
+at <Transition>
+at <ElTooltipContent>
+at <ElPopper>
+at <ElTooltip>
+at <ElSelect>
+at <PaperSquare>
+at <RouterView>
+at <AppLayout>
+at <App> [Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object] @ http://localhost:5173/node_modules/.vite/deps/element-plus.js?v=746303f1:25527
+[     248ms] [WARNING] ElementPlusError: [el-link] [API] The underline option (boolean) is about to be deprecated in version 3.0.0, please use 'always' | 'hover' | 'never' instead.
+For more detail, please visit: https://element-plus.org/en-US/component/link.html#underline
+
+    at debugWarn (http://localhost:5173/node_modules/.vite/deps/element-plus.js?v=746303f1:9085:37)
+    at watch.immediate (http://localhost:5173/node_modules/.vite/deps/element-plus.js?v=746303f1:10179:14)
+    at callWithErrorHandling (http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2372:19)
+    at callWithAsyncErrorHandling (http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2379:17)
+    at baseWatchOptions.call (http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:3064:47)
+    at job (http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2102:18)
+    at watch (http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2137:7)
+    at doWatch (http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:3092:23)
+    at watch2 (http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:3025:10)
+    at useDeprecated (http://localhost:5173/node_modules/.vite/deps/element-plus.js?v=746303f1:10178:3) @ http://localhost:5173/node_modules/.vite/deps/element-plus.js?v=746303f1:9085

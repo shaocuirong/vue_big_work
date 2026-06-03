@@ -1,0 +1,183 @@
+[     220ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Computer Science" model-value= [] label="Computer Science"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     222ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Physics" model-value= [] label="Physics"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     222ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Mathematics" model-value= [] label="Mathematics"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     223ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Biology" model-value= [] label="Biology"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     224ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Chemistry" model-value= [] label="Chemistry"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     224ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Humanities" model-value= [] label="Humanities"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     225ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Engineering" model-value= [] label="Engineering"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     236ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="citation" model-value= [] label="citation"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     237ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="co_citation" model-value= [] label="co_citation"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     237ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="shared_keywords" model-value= [] label="shared_keywords"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     308ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Computer Science" model-value= [] label="Computer Science"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     309ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Physics" model-value= [] label="Physics"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     310ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Mathematics" model-value= [] label="Mathematics"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     310ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Biology" model-value= [] label="Biology"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     310ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Chemistry" model-value= [] label="Chemistry"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     311ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Humanities" model-value= [] label="Humanities"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     311ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Engineering" model-value= [] label="Engineering"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     312ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="citation" model-value= [] label="citation"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     313ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="co_citation" model-value= [] label="co_citation"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     313ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="shared_keywords" model-value= [] label="shared_keywords"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     355ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Computer Science" model-value= [] label="Computer Science"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     356ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Physics" model-value= [] label="Physics"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     357ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Mathematics" model-value= [] label="Mathematics"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     357ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Biology" model-value= [] label="Biology"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     358ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Chemistry" model-value= [] label="Chemistry"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     358ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Humanities" model-value= [] label="Humanities"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     359ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="Engineering" model-value= [] label="Engineering"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     359ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="citation" model-value= [] label="citation"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     360ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="co_citation" model-value= [] label="co_citation"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     361ms] [WARNING] [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | String | Boolean, got Array  
+  at <ElCheckbox key="shared_keywords" model-value= [] label="shared_keywords"  ... > 
+  at <HomePage onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouterView> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     396ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:5173/api/v1/personal/papers:0
+[     405ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:5173/api/v1/personal/notes:0
+[     407ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:5173/api/v1/personal/bookmarks/papers:0

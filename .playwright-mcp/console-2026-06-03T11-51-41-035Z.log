@@ -1,0 +1,36 @@
+[     425ms] [WARNING] [Vue warn]: Failed to resolve component: HomeFilled
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <AppSidebar> 
+  at <ElContainer> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     425ms] [WARNING] [Vue warn]: Failed to resolve component: Document
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <AppSidebar> 
+  at <ElContainer> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     425ms] [WARNING] [Vue warn]: Failed to resolve component: Plus
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <AppSidebar> 
+  at <ElContainer> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     425ms] [WARNING] [Vue warn]: Failed to resolve component: Connection
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <AppSidebar> 
+  at <ElContainer> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     425ms] [WARNING] [Vue warn]: Failed to resolve component: DataAnalysis
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <AppSidebar> 
+  at <ElContainer> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     425ms] [WARNING] [Vue warn]: Failed to resolve component: User
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <AppSidebar> 
+  at <ElContainer> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224

@@ -1,0 +1,169 @@
+<h2>论文详情 + 提交/编辑</h2>
+<p class="subtitle">暖白墨绿 · 极简排版 · 信息层次清晰</p>
+
+<!-- === PAPER DETAIL === -->
+<h3>论文详情页</h3>
+<div class="mockup" style="border-radius:12px; overflow:hidden;">
+  <div class="mockup-header">论文详情 — 阅读体验优先</div>
+  <div class="mockup-body" style="padding:0; background:#faf8f5;">
+
+    <!-- Top bar -->
+    <div style="background:#fff; border-bottom:1px solid #e8e4dc; padding:14px 24px; display:flex; align-items:center; gap:12px;">
+      <span style="font-size:18px; color:#6b5f4a; cursor:pointer;">←</span>
+      <span style="font-size:12px; color:#8c7a5a;">论文详情</span>
+      <div style="margin-left:auto; display:flex; gap:8px;">
+        <button style="background:#fff; border:1px solid #e8e4dc; padding:6px 14px; border-radius:6px; font-size:12px; color:#6b5f4a; cursor:pointer;">☆ 收藏</button>
+        <button style="background:#3d6b4f; color:#fff; border:none; padding:6px 14px; border-radius:6px; font-size:12px; cursor:pointer;">编辑</button>
+        <button style="background:#fff; border:1px solid #e8e4dc; padding:6px 14px; border-radius:6px; font-size:12px; color:#e06c6c; cursor:pointer;">删除</button>
+      </div>
+    </div>
+
+    <!-- Content area - centered reading layout -->
+    <div style="max-width:720px; margin:0 auto; padding:32px 24px;">
+
+      <!-- Meta row -->
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+        <span style="background:#3d6b4f; color:#fff; font-size:11px; padding:3px 10px; border-radius:4px;">Computer Science</span>
+        <span style="font-size:13px; color:#e6a23c;">★★★★★</span>
+        <span style="font-size:12px; color:#8c7a5a;">·</span>
+        <span style="font-size:12px; color:#8c7a5a;">2017</span>
+      </div>
+
+      <!-- Title -->
+      <h1 style="color:#2c2416; font-size:26px; font-weight:700; line-height:1.3; margin:0 0 12px;">Attention Is All You Need</h1>
+
+      <!-- Authors -->
+      <p style="color:#6b5f4a; font-size:14px; margin:0 0 24px;">Vaswani A., Shazeer N., Parmar N., Uszkoreit J., Jones L., Gomez A., Kaiser L., Polosukhin I.</p>
+
+      <!-- Tags -->
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:24px;">
+        <span style="font-size:11px; background:#f0ebe0; color:#6b5f4a; padding:4px 10px; border-radius:100px;">transformer</span>
+        <span style="font-size:11px; background:#f0ebe0; color:#6b5f4a; padding:4px 10px; border-radius:100px;">attention mechanism</span>
+        <span style="font-size:11px; background:#f0ebe0; color:#6b5f4a; padding:4px 10px; border-radius:100px;">NLP</span>
+        <span style="font-size:11px; background:#f0ebe0; color:#6b5f4a; padding:4px 10px; border-radius:100px;">deep learning</span>
+        <span style="font-size:11px; background:#f0ebe0; color:#6b5f4a; padding:4px 10px; border-radius:100px;">self-attention</span>
+      </div>
+
+      <div style="height:1px; background:#e8e4dc; margin-bottom:24px;"></div>
+
+      <!-- Abstract -->
+      <h3 style="color:#2c2416; font-size:16px; margin:0 0 10px;">摘要</h3>
+      <p style="color:#555; font-size:14px; line-height:1.85; margin:0 0 24px;">
+        The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.
+      </p>
+
+      <div style="height:1px; background:#e8e4dc; margin-bottom:24px;"></div>
+
+      <!-- Link -->
+      <div style="margin-bottom:24px;">
+        <span style="font-size:12px; color:#8c7a5a;">原文链接: </span>
+        <a href="#" style="font-size:13px; color:#3d6b4f;">https://arxiv.org/abs/1706.03762</a>
+      </div>
+
+      <div style="height:1px; background:#e8e4dc; margin-bottom:24px;"></div>
+
+      <!-- Reading Notes section -->
+      <h3 style="color:#2c2416; font-size:16px; margin:0 0 16px;">阅读笔记 (2)</h3>
+
+      <div style="margin-bottom:16px;">
+        <textarea placeholder="写下你的想法..." style="width:100%; padding:12px; border:1px solid #e8e4dc; border-radius:8px; font-size:13px; background:#fff; resize:vertical; min-height:80px;"></textarea>
+        <button style="margin-top:8px; background:#3d6b4f; color:#fff; border:none; padding:6px 16px; border-radius:6px; font-size:12px; cursor:pointer;">添加笔记</button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="background:#fff; border:1px solid #e8e4dc; border-radius:8px; padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:11px; color:#8c7a5a;">2024-01-15</span>
+            <div style="display:flex; gap:6px;">
+              <span style="font-size:11px; color:#3d6b4f; cursor:pointer;">编辑</span>
+              <span style="font-size:11px; color:#c4bdaa; cursor:pointer;">删除</span>
+            </div>
+          </div>
+          <p style="font-size:13px; color:#555; line-height:1.6; margin:0;">自注意力机制是本文的核心创新。QKV 三个矩阵的设计非常巧妙，使得每个 token 可以同时关注序列中的所有位置。</p>
+        </div>
+        <div style="background:#fff; border:1px solid #e8e4dc; border-radius:8px; padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:11px; color:#8c7a5a;">2024-03-02</span>
+            <div style="display:flex; gap:6px;">
+              <span style="font-size:11px; color:#3d6b4f; cursor:pointer;">编辑</span>
+              <span style="font-size:11px; color:#c4bdaa; cursor:pointer;">删除</span>
+            </div>
+          </div>
+          <p style="font-size:13px; color:#555; line-height:1.6; margin:0;">Positional encoding 用正弦余弦函数的思路很优雅，但后续的 BERT 用了 learned embeddings，值得对比。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- === PAPER FORM === -->
+<h3 style="margin-top: 32px;">提交/编辑论文</h3>
+<p style="color:#6b5f4a; font-size:13px; margin:0 0 16px;">同一页面根据路由自动切换 "创建"/"编辑" 模式</p>
+
+<div class="mockup" style="border-radius:12px; overflow:hidden;">
+  <div class="mockup-header">新建论文 · 编辑时表单预填已有数据</div>
+  <div class="mockup-body" style="padding:0; background:#faf8f5;">
+    <div style="max-width:640px; margin:0 auto; padding:32px 24px;">
+
+      <!-- Title input -->
+      <div style="margin-bottom:20px;">
+        <label style="display:block; font-size:12px; color:#6b5f4a; font-weight:600; margin-bottom:6px;">论文标题 *</label>
+        <input placeholder="输入论文标题" style="width:100%; padding:10px 14px; border:1px solid #e8e4dc; border-radius:8px; font-size:13px; background:#fff;">
+      </div>
+
+      <!-- Row: authors + year -->
+      <div style="display:flex; gap:16px; margin-bottom:20px;">
+        <div style="flex:2;">
+          <label style="display:block; font-size:12px; color:#6b5f4a; font-weight:600; margin-bottom:6px;">作者 *</label>
+          <input placeholder="多个作者用逗号分隔" style="width:100%; padding:10px 14px; border:1px solid #e8e4dc; border-radius:8px; font-size:13px; background:#fff;">
+        </div>
+        <div style="flex:1;">
+          <label style="display:block; font-size:12px; color:#6b5f4a; font-weight:600; margin-bottom:6px;">年份 *</label>
+          <input type="number" value="2024" style="width:100%; padding:10px 14px; border:1px solid #e8e4dc; border-radius:8px; font-size:13px; background:#fff;">
+        </div>
+      </div>
+
+      <!-- Row: discipline + importance -->
+      <div style="display:flex; gap:16px; margin-bottom:20px;">
+        <div style="flex:1;">
+          <label style="display:block; font-size:12px; color:#6b5f4a; font-weight:600; margin-bottom:6px;">学科分类 *</label>
+          <select style="width:100%; padding:10px 14px; border:1px solid #e8e4dc; border-radius:8px; font-size:13px; color:#6b5f4a; background:#fff;">
+            <option>选择学科...</option>
+            <option>Computer Science</option>
+            <option>Physics</option>
+            <option>Biology</option>
+          </select>
+        </div>
+        <div style="flex:1;">
+          <label style="display:block; font-size:12px; color:#6b5f4a; font-weight:600; margin-bottom:6px;">重要度</label>
+          <div style="font-size:20px; color:#e6a23c; padding:4px 0;">★★★★<span style="color:#e8e4dc;">★</span></div>
+        </div>
+      </div>
+
+      <!-- Keywords -->
+      <div style="margin-bottom:20px;">
+        <label style="display:block; font-size:12px; color:#6b5f4a; font-weight:600; margin-bottom:6px;">关键词</label>
+        <input placeholder="逗号分隔，如: transformer, attention, NLP" style="width:100%; padding:10px 14px; border:1px solid #e8e4dc; border-radius:8px; font-size:13px; background:#fff;">
+      </div>
+
+      <!-- Abstract -->
+      <div style="margin-bottom:20px;">
+        <label style="display:block; font-size:12px; color:#6b5f4a; font-weight:600; margin-bottom:6px;">摘要</label>
+        <textarea placeholder="输入论文摘要..." style="width:100%; padding:10px 14px; border:1px solid #e8e4dc; border-radius:8px; font-size:13px; background:#fff; resize:vertical; min-height:120px;"></textarea>
+      </div>
+
+      <!-- Link -->
+      <div style="margin-bottom:28px;">
+        <label style="display:block; font-size:12px; color:#6b5f4a; font-weight:600; margin-bottom:6px;">论文链接</label>
+        <input placeholder="https://doi.org/..." style="width:100%; padding:10px 14px; border:1px solid #e8e4dc; border-radius:8px; font-size:13px; background:#fff;">
+      </div>
+
+      <!-- Actions -->
+      <div style="display:flex; gap:10px;">
+        <button style="background:#3d6b4f; color:#fff; border:none; padding:10px 28px; border-radius:6px; font-size:13px; font-weight:600; cursor:pointer;">提交论文</button>
+        <button style="background:#fff; border:1px solid #e8e4dc; padding:10px 20px; border-radius:6px; font-size:13px; color:#6b5f4a; cursor:pointer;">取消</button>
+      </div>
+      <p style="font-size:11px; color:#8c7a5a; margin-top:8px;">* 编辑模式下表单预填已有数据，按钮文字变为"保存修改"</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,269 @@
+<h2>首页预览 — 左侧筛选 + 2D 力导向关系图</h2>
+<p class="subtitle">暖白墨绿配色 · 连线标注关联类型 · 节点可交互</p>
+
+<div class="mockup" style="overflow:hidden; border-radius:12px;">
+  <div class="mockup-header">知识星图 — 关联图谱视图</div>
+  <div class="mockup-body" style="padding:0; display:flex; height:550px;">
+
+    <!-- LEFT: Filter Panel -->
+    <div style="width:200px; background:#fff; border-right:1px solid #e8e4dc; padding:20px 16px; display:flex; flex-direction:column; gap:0;">
+
+      <!-- Search -->
+      <div style="margin-bottom:16px;">
+        <input class="mock-input" placeholder="搜索论文..." style="width:100%; padding:8px 10px; font-size:12px; border:1px solid #e8e4dc; border-radius:6px; background:#faf8f5;">
+      </div>
+
+      <!-- Discipline -->
+      <div style="margin-bottom:20px;">
+        <h4 style="margin:0 0 12px; color:#2c2416; font-size:13px; font-weight:600;">学科分类</h4>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <label style="font-size:12px; color:#6b5f4a; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <span style="width:14px; height:14px; background:#3d6b4f; border-radius:3px; display:inline-block; flex-shrink:0;"></span> Computer Science <span style="margin-left:auto; color:#8c7a5a; font-size:10px;">45</span>
+          </label>
+          <label style="font-size:12px; color:#6b5f4a; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <span style="width:14px; height:14px; background:#e6a23c; border-radius:3px; display:inline-block; flex-shrink:0;"></span> Physics <span style="margin-left:auto; color:#8c7a5a; font-size:10px;">23</span>
+          </label>
+          <label style="font-size:12px; color:#6b5f4a; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <span style="width:14px; height:14px; background:#5b8c5a; border-radius:3px; display:inline-block; flex-shrink:0;"></span> Biology <span style="margin-left:auto; color:#8c7a5a; font-size:10px;">18</span>
+          </label>
+          <label style="font-size:12px; color:#6b5f4a; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <span style="width:14px; height:14px; background:#8c7a5a; border-radius:3px; display:inline-block; flex-shrink:0;"></span> Mathematics <span style="margin-left:auto; color:#8c7a5a; font-size:10px;">15</span>
+          </label>
+          <label style="font-size:12px; color:#c4bdaa; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <span style="width:14px; height:14px; background:#e8e4dc; border-radius:3px; display:inline-block; flex-shrink:0;"></span> Chemistry <span style="margin-left:auto; color:#c4bdaa; font-size:10px;">12</span>
+          </label>
+          <label style="font-size:12px; color:#c4bdaa; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <span style="width:14px; height:14px; background:#e8e4dc; border-radius:3px; display:inline-block; flex-shrink:0;"></span> Humanities <span style="margin-left:auto; color:#c4bdaa; font-size:10px;">8</span>
+          </label>
+          <label style="font-size:12px; color:#c4bdaa; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <span style="width:14px; height:14px; background:#e8e4dc; border-radius:3px; display:inline-block; flex-shrink:0;"></span> Engineering <span style="margin-left:auto; color:#c4bdaa; font-size:10px;">7</span>
+          </label>
+        </div>
+      </div>
+
+      <div style="height:1px; background:#e8e4dc; margin-bottom:20px;"></div>
+
+      <!-- Year range -->
+      <div style="margin-bottom:20px;">
+        <h4 style="margin:0 0 12px; color:#2c2416; font-size:13px; font-weight:600;">发表年份</h4>
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <span style="font-size:11px; color:#8c7a5a; background:#f5f2ec; padding:2px 8px; border-radius:4px;">2014</span>
+          <span style="font-size:11px; color:#8c7a5a; background:#f5f2ec; padding:2px 8px; border-radius:4px;">2026</span>
+        </div>
+        <div style="background:#e8e4dc; height:4px; border-radius:2px; position:relative;">
+          <div style="background:#3d6b4f; height:4px; border-radius:2px; position:absolute; left:20%; width:60%;"></div>
+        </div>
+      </div>
+
+      <div style="height:1px; background:#e8e4dc; margin-bottom:20px;"></div>
+
+      <!-- Connection type -->
+      <div style="margin-bottom:20px;">
+        <h4 style="margin:0 0 12px; color:#2c2416; font-size:13px; font-weight:600;">关联类型</h4>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <label style="font-size:12px; color:#6b5f4a; display:flex; align-items:center; gap:8px;">
+            <span style="width:18px; height:2px; background:#3d6b4f; display:inline-block; flex-shrink:0;"></span> 引用关系
+          </label>
+          <label style="font-size:12px; color:#6b5f4a; display:flex; align-items:center; gap:8px;">
+            <span style="width:18px; height:2px; background:#e6a23c; border-top:2px dashed #e6a23c; display:inline-block; flex-shrink:0;"></span> 共同引用
+          </label>
+          <label style="font-size:12px; color:#6b5f4a; display:flex; align-items:center; gap:8px;">
+            <span style="width:18px; height:2px; background:#8c7a5a; border-top:2px dotted #8c7a5a; display:inline-block; flex-shrink:0;"></span> 同关键词
+          </label>
+          <label style="font-size:12px; color:#c4bdaa; display:flex; align-items:center; gap:8px;">
+            <span style="width:18px; height:2px; background:#e8e4dc; display:inline-block; flex-shrink:0;"></span> 同作者
+          </label>
+        </div>
+      </div>
+
+      <div style="height:1px; background:#e8e4dc; margin-bottom:20px;"></div>
+
+      <!-- Importance -->
+      <div style="margin-bottom:16px;">
+        <h4 style="margin:0 0 12px; color:#2c2416; font-size:13px; font-weight:600;">重要度</h4>
+        <div style="display:flex; gap:2px;">
+          <span style="font-size:14px; color:#e6a23c;">★</span>
+          <span style="font-size:14px; color:#e6a23c;">★</span>
+          <span style="font-size:14px; color:#e6a23c;">★</span>
+          <span style="font-size:14px; color:#e8e4dc;">★</span>
+          <span style="font-size:14px; color:#e8e4dc;">★</span>
+          <span style="font-size:11px; color:#8c7a5a; margin-left:4px;">≥3</span>
+        </div>
+      </div>
+
+      <!-- Apply button -->
+      <button style="width:100%; background:#3d6b4f; color:#fff; border:none; padding:10px; border-radius:6px; font-size:13px; font-weight:600; cursor:pointer; margin-top:auto;">
+        应用筛选
+      </button>
+    </div>
+
+    <!-- RIGHT: Force Graph Area -->
+    <div style="flex:1; background:#faf8f5; position:relative; overflow:hidden;">
+
+      <!-- Graph canvas (simulated with SVG + CSS) -->
+      <div style="position:absolute; top:0; left:0; right:0; bottom:0;">
+
+        <!-- SVG for connection lines -->
+        <svg width="100%" height="100%" style="position:absolute; top:0; left:0;">
+          <!-- Core connections from Transformer (center) -->
+          <line x1="350" y1="180" x2="180" y2="80" stroke="#3d6b4f" stroke-width="2" opacity="0.5"/>
+          <text x="240" y="110" fill="#3d6b4f" font-size="10" font-weight="500">引用</text>
+
+          <line x1="350" y1="180" x2="520" y2="100" stroke="#3d6b4f" stroke-width="1.5" opacity="0.45"/>
+          <text x="430" y="120" fill="#3d6b4f" font-size="10">引用</text>
+
+          <line x1="350" y1="180" x2="180" y2="320" stroke="#e6a23c" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.5"/>
+          <text x="230" y="270" fill="#e6a23c" font-size="10">共引</text>
+
+          <line x1="350" y1="180" x2="530" y2="310" stroke="#e6a23c" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.5"/>
+          <text x="460" y="260" fill="#e6a23c" font-size="10">共引</text>
+
+          <line x1="350" y1="180" x2="350" y2="60" stroke="#8c7a5a" stroke-width="1" stroke-dasharray="3,3" opacity="0.45"/>
+          <text x="357" y="110" fill="#8c7a5a" font-size="10">同关键词</text>
+
+          <line x1="180" y1="80" x2="350" y2="60" stroke="#e6a23c" stroke-width="1" stroke-dasharray="6,3" opacity="0.4"/>
+          <text x="240" y="55" fill="#e6a23c" font-size="9">共引</text>
+
+          <line x1="520" y1="100" x2="530" y2="310" stroke="#8c7a5a" stroke-width="1" stroke-dasharray="3,3" opacity="0.4"/>
+          <text x="535" y="210" fill="#8c7a5a" font-size="9">同关键词</text>
+
+          <line x1="180" y1="320" x2="350" y2="400" stroke="#3d6b4f" stroke-width="1.5" opacity="0.45"/>
+          <text x="230" y="380" fill="#3d6b4f" font-size="10">引用</text>
+
+          <line x1="530" y1="310" x2="350" y2="400" stroke="#8c7a5a" stroke-width="1" stroke-dasharray="3,3" opacity="0.4"/>
+          <text x="460" y="375" fill="#8c7a5a" font-size="9">同作者</text>
+
+          <line x1="180" y1="80" x2="80" y2="200" stroke="#8c7a5a" stroke-width="1" stroke-dasharray="3,3" opacity="0.4"/>
+          <text x="95" y="150" fill="#8c7a5a" font-size="9">同关键词</text>
+
+          <line x1="520" y1="100" x2="630" y2="200" stroke="#3d6b4f" stroke-width="1.5" opacity="0.4"/>
+          <text x="560" y="140" fill="#3d6b4f" font-size="10">引用</text>
+        </svg>
+
+        <!-- Paper Nodes -->
+        <!-- Center: Transformer (large, high importance) -->
+        <div style="position:absolute; top:150px; left:310px; width:80px; height:80px; border-radius:50%; background: linear-gradient(135deg, #3d6b4f, #5b8c5a); box-shadow: 0 4px 24px rgba(61,107,79,0.4); display:flex; align-items:center; justify-content:center; flex-direction:column; cursor:pointer; z-index:5;">
+          <span style="color:#fff; font-size:11px; font-weight:700; text-align:center; line-height:1.2;">Attention<br>Is All You<br>Need</span>
+        </div>
+
+        <!-- Paper 2 -->
+        <div style="position:absolute; top:55px; left:155px; width:50px; height:50px; border-radius:50%; background:#5b8c5a; box-shadow: 0 2px 12px rgba(91,140,90,0.35); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+          <span style="color:#fff; font-size:10px; font-weight:600; text-align:center; line-height:1.2;">ResNet</span>
+        </div>
+
+        <!-- Paper 3 -->
+        <div style="position:absolute; top:40px; left:330px; width:42px; height:42px; border-radius:50%; background:#e6a23c; box-shadow: 0 2px 10px rgba(230,162,60,0.3); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+          <span style="color:#fff; font-size:9px; font-weight:600;">BERT</span>
+        </div>
+
+        <!-- Paper 4 -->
+        <div style="position:absolute; top:73px; left:500px; width:48px; height:48px; border-radius:50%; background:#5b8c5a; box-shadow: 0 2px 12px rgba(91,140,90,0.35); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+          <span style="color:#fff; font-size:10px; font-weight:600;">GPT-3</span>
+        </div>
+
+        <!-- Paper 5 -->
+        <div style="position:absolute; top:295px; left:155px; width:46px; height:46px; border-radius:50%; background:#8ab88a; box-shadow: 0 2px 10px rgba(138,184,138,0.3); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+          <span style="color:#fff; font-size:10px; font-weight:600;">GANs</span>
+        </div>
+
+        <!-- Paper 6 -->
+        <div style="position:absolute; top:285px; left:508px; width:48px; height:48px; border-radius:50%; background:#8ab88a; box-shadow: 0 2px 10px rgba(138,184,138,0.3); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+          <span style="color:#fff; font-size:10px; font-weight:600;">AlphaGo</span>
+        </div>
+
+        <!-- Paper 7 -->
+        <div style="position:absolute; top:375px; left:330px; width:42px; height:42px; border-radius:50%; background:#e6a23c; box-shadow: 0 2px 10px rgba(230,162,60,0.3); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+          <span style="color:#fff; font-size:9px; font-weight:600;">CNN</span>
+        </div>
+
+        <!-- Paper 8 -->
+        <div style="position:absolute; top:175px; left:55px; width:42px; height:42px; border-radius:50%; background:#c4bdaa; box-shadow: 0 2px 8px rgba(196,189,170,0.3); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+          <span style="color:#fff; font-size:9px;">LSTM</span>
+        </div>
+
+        <!-- Paper 9 -->
+        <div style="position:absolute; top:175px; left:610px; width:40px; height:40px; border-radius:50%; background:#c4bdaa; box-shadow: 0 2px 8px rgba(196,189,170,0.3); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+          <span style="color:#fff; font-size:9px;">ViT</span>
+        </div>
+
+        <!-- Tooltip on hover (shown on Transformer node) -->
+        <div style="position:absolute; top:80px; right:40px; background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:14px; width:220px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); z-index:10;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+            <span style="background:#3d6b4f; color:#fff; font-size:10px; padding:2px 8px; border-radius:4px;">Computer Science</span>
+            <span style="font-size:12px; color:#e6a23c;">★★★★★</span>
+          </div>
+          <strong style="color:#2c2416; font-size:13px;">Attention Is All You Need</strong>
+          <p style="color:#6b5f4a; font-size:11px; margin:4px 0;">Vaswani et al., 2017</p>
+          <div style="margin-top:8px; padding-top:8px; border-top:1px solid #f0ebe0;">
+            <div style="font-size:11px; color:#6b5f4a; margin-bottom:4px;"><strong>关联论文:</strong></div>
+            <div style="font-size:10px; color:#8c7a5a; display:flex; flex-direction:column; gap:2px;">
+              <span style="color:#3d6b4f;">→ 引用: ResNet (He et al., 2016)</span>
+              <span style="color:#3d6b4f;">→ 引用: GPT-3 (Brown et al., 2020)</span>
+              <span style="color:#e6a23c;">⇄ 共引: GANs (Goodfellow et al., 2014)</span>
+              <span style="color:#8c7a5a;">≈ 同关键词: BERT (Devlin et al., 2019)</span>
+            </div>
+          </div>
+          <button style="margin-top:8px; background:#3d6b4f; color:#fff; border:none; padding:6px 12px; border-radius:4px; font-size:11px; cursor:pointer; width:100%;">查看详情 →</button>
+        </div>
+
+        <!-- Graph controls bottom-right -->
+        <div style="position:absolute; bottom:16px; right:16px; display:flex; gap:8px;">
+          <span style="background:#fff; border:1px solid #e8e4dc; width:28px; height:28px; border-radius:6px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:14px; color:#6b5f4a;">+</span>
+          <span style="background:#fff; border:1px solid #e8e4dc; width:28px; height:28px; border-radius:6px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:14px; color:#6b5f4a;">−</span>
+          <span style="background:#fff; border:1px solid #e8e4dc; width:28px; height:28px; border-radius:6px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:12px; color:#6b5f4a;">⊙</span>
+        </div>
+
+        <!-- Summary stats top-right -->
+        <div style="position:absolute; top:16px; right:16px; display:flex; gap:12px;">
+          <div style="background:#fff; border:1px solid #e8e4dc; border-radius:8px; padding:8px 12px; text-align:center;">
+            <div style="font-size:18px; font-weight:700; color:#3d6b4f;">9</div>
+            <div style="font-size:10px; color:#8c7a5a;">可见节点</div>
+          </div>
+          <div style="background:#fff; border:1px solid #e8e4dc; border-radius:8px; padding:8px 12px; text-align:center;">
+            <div style="font-size:18px; font-weight:700; color:#e6a23c;">12</div>
+            <div style="font-size:10px; color:#8c7a5a;">关联连线</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<hr style="margin: 28px 0; border: none; border-top: 1px solid #e5e5e5;">
+
+<h3>交互细节说明</h3>
+
+<div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:16px;">
+  <div style="background:#fff; border:1px solid #e8e4dc; border-radius:8px; padding:16px;">
+    <h4 style="margin:0 0 8px; color:#2c2416; font-size:13px;">节点行为</h4>
+    <ul style="margin:0; padding-left:16px; font-size:12px; color:#6b5f4a; line-height:1.8;">
+      <li>拖拽移动节点</li>
+      <li>大小 = 重要度 (1-5★)</li>
+      <li>颜色 = 学科分类</li>
+      <li>悬浮 = 弹出详情卡片</li>
+      <li>点击 = 跳转论文详情页</li>
+    </ul>
+  </div>
+  <div style="background:#fff; border:1px solid #e8e4dc; border-radius:8px; padding:16px;">
+    <h4 style="margin:0 0 8px; color:#2c2416; font-size:13px;">连线行为</h4>
+    <ul style="margin:0; padding-left:16px; font-size:12px; color:#6b5f4a; line-height:1.8;">
+      <li>实线 = 引用关系</li>
+      <li>虚线 = 共同引用</li>
+      <li>点线 = 同关键词</li>
+      <li>悬浮连线 = 高亮并显示标签</li>
+      <li>线条粗细 = 关联强度</li>
+    </ul>
+  </div>
+  <div style="background:#fff; border:1px solid #e8e4dc; border-radius:8px; padding:16px;">
+    <h4 style="margin:0 0 8px; color:#2c2416; font-size:13px;">筛选联动</h4>
+    <ul style="margin:0; padding-left:16px; font-size:12px; color:#6b5f4a; line-height:1.8;">
+      <li>左侧面板实时过滤</li>
+      <li>未匹配节点淡出</li>
+      <li>关联数量动态更新</li>
+      <li>支持多条件组合</li>
+      <li>点击空白区域重置选择</li>
+    </ul>
+  </div>
+</div>

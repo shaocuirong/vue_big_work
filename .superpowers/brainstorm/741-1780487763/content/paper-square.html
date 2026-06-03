@@ -1,0 +1,232 @@
+<h2>论文广场 — 设计方案</h2>
+<p class="subtitle">暖白墨绿 · 极简现代 · 高效浏览与筛选</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>瀑布流卡片 + 顶部筛选条</h3>
+      <p>类似 Pinterest。卡片高度自适应摘要长度，自然流动。顶部横排筛选条，搜索结果即时刷新。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>列表 + 右侧筛选面板</h3>
+      <p>类似邮件客户端。左侧论文列表（标题+作者+标签一行），右侧固定筛选面板。信息密度高。</p>
+    </div>
+  </div>
+</div>
+
+<hr style="margin: 28px 0; border: none; border-top: 1px solid #e5e5e5;">
+
+<h3>方案 A — 瀑布流卡片 + 顶部筛选</h3>
+<div class="mockup" style="border-radius:12px; overflow:hidden;">
+  <div class="mockup-header">卡片瀑布流布局 · 自适应高度</div>
+  <div class="mockup-body" style="padding:0; background:#faf8f5;">
+
+    <!-- Top filter bar -->
+    <div style="background:#fff; border-bottom:1px solid #e8e4dc; padding:16px 24px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+      <div style="flex:1; min-width:200px; position:relative;">
+        <input placeholder="搜索论文标题、作者、关键词..." style="width:100%; padding:8px 12px 8px 36px; border:1px solid #e8e4dc; border-radius:8px; font-size:13px; background:#faf8f5;">
+        <span style="position:absolute; left:10px; top:50%; transform:translateY(-50%); font-size:14px;">🔍</span>
+      </div>
+      <select style="padding:8px 12px; border:1px solid #e8e4dc; border-radius:8px; font-size:12px; color:#6b5f4a; background:#faf8f5;">
+        <option>全部学科</option><option>Computer Science</option><option>Physics</option>
+      </select>
+      <select style="padding:8px 12px; border:1px solid #e8e4dc; border-radius:8px; font-size:12px; color:#6b5f4a; background:#faf8f5;">
+        <option>最新发布</option><option>重要程度</option><option>发表年份</option>
+      </select>
+      <span style="font-size:12px; color:#3d6b4f; font-weight:600;">128 篇</span>
+    </div>
+
+    <!-- Card waterfall grid -->
+    <div style="padding:24px; columns:3; column-gap:16px;">
+
+      <!-- Card 1 - tall (long abstract) -->
+      <div style="break-inside:avoid; background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:18px; margin-bottom:16px; cursor:pointer;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+          <span style="background:#3d6b4f; color:#fff; font-size:10px; padding:2px 8px; border-radius:4px;">Computer Science</span>
+          <span style="font-size:11px; color:#e6a23c;">★★★★★</span>
+        </div>
+        <h4 style="color:#2c2416; font-size:14px; margin:0 0 6px; line-height:1.4;">Attention Is All You Need</h4>
+        <p style="color:#8c7a5a; font-size:11px; margin:0 0 8px;">Vaswani et al. · 2017</p>
+        <p style="color:#6b5f4a; font-size:12px; line-height:1.6; margin:0 0 10px;">The dominant sequence transduction models are based on complex recurrent or convolutional neural networks. We propose the Transformer, based solely on attention mechanisms...</p>
+        <div style="display:flex; gap:4px; flex-wrap:wrap;">
+          <span style="font-size:10px; background:#f0ebe0; color:#6b5f4a; padding:2px 8px; border-radius:100px;">transformer</span>
+          <span style="font-size:10px; background:#f0ebe0; color:#6b5f4a; padding:2px 8px; border-radius:100px;">attention</span>
+          <span style="font-size:10px; background:#f0ebe0; color:#6b5f4a; padding:2px 8px; border-radius:100px;">NLP</span>
+        </div>
+      </div>
+
+      <!-- Card 2 - short -->
+      <div style="break-inside:avoid; background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:18px; margin-bottom:16px; cursor:pointer;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+          <span style="background:#e6a23c; color:#fff; font-size:10px; padding:2px 8px; border-radius:4px;">Physics</span>
+          <span style="font-size:11px; color:#e6a23c;">★★★★</span>
+        </div>
+        <h4 style="color:#2c2416; font-size:14px; margin:0 0 6px; line-height:1.4;">Quantum Error Correction: A Review</h4>
+        <p style="color:#8c7a5a; font-size:11px; margin:0 0 8px;">Nielsen & Chuang · 2023</p>
+        <p style="color:#6b5f4a; font-size:12px; line-height:1.6; margin:0 0 10px;">Essential for building reliable quantum computers.</p>
+        <div style="display:flex; gap:4px;">
+          <span style="font-size:10px; background:#f0ebe0; color:#6b5f4a; padding:2px 8px; border-radius:100px;">quantum</span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div style="break-inside:avoid; background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:18px; margin-bottom:16px; cursor:pointer;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+          <span style="background:#3d6b4f; color:#fff; font-size:10px; padding:2px 8px; border-radius:4px;">Computer Science</span>
+          <span style="font-size:11px; color:#e6a23c;">★★★★★</span>
+        </div>
+        <h4 style="color:#2c2416; font-size:14px; margin:0 0 6px; line-height:1.4;">Deep Residual Learning for Image Recognition</h4>
+        <p style="color:#8c7a5a; font-size:11px; margin:0 0 8px;">He et al. · 2016</p>
+        <p style="color:#6b5f4a; font-size:12px; line-height:1.6; margin:0 0 10px;">Deeper neural networks are more difficult to train. We present a residual learning framework.</p>
+        <div style="display:flex; gap:4px;">
+          <span style="font-size:10px; background:#f0ebe0; color:#6b5f4a; padding:2px 8px; border-radius:100px;">ResNet</span>
+          <span style="font-size:10px; background:#f0ebe0; color:#6b5f4a; padding:2px 8px; border-radius:100px;">CNN</span>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div style="break-inside:avoid; background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:18px; margin-bottom:16px; cursor:pointer;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+          <span style="background:#5b8c5a; color:#fff; font-size:10px; padding:2px 8px; border-radius:4px;">Biology</span>
+          <span style="font-size:11px; color:#e6a23c;">★★★★★</span>
+        </div>
+        <h4 style="color:#2c2416; font-size:14px; margin:0 0 6px; line-height:1.4;">CRISPR-Cas9: Mechanisms and Applications</h4>
+        <p style="color:#8c7a5a; font-size:11px; margin:0 0 8px;">Doudna & Charpentier · 2020</p>
+        <p style="color:#6b5f4a; font-size:12px; line-height:1.6; margin:0 0 10px;">Revolutionized genome editing. Molecular mechanisms and therapeutic applications reviewed.</p>
+        <div style="display:flex; gap:4px;">
+          <span style="font-size:10px; background:#f0ebe0; color:#6b5f4a; padding:2px 8px; border-radius:100px;">CRISPR</span>
+          <span style="font-size:10px; background:#f0ebe0; color:#6b5f4a; padding:2px 8px; border-radius:100px;">genetics</span>
+        </div>
+      </div>
+
+      <!-- Card 5 - short -->
+      <div style="break-inside:avoid; background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:18px; margin-bottom:16px; cursor:pointer;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+          <span style="background:#8c7a5a; color:#fff; font-size:10px; padding:2px 8px; border-radius:4px;">Mathematics</span>
+          <span style="font-size:11px; color:#e6a23c;">★★★★★</span>
+        </div>
+        <h4 style="color:#2c2416; font-size:14px; margin:0 0 6px; line-height:1.4;">The Poincare Conjecture: Proof and Implications</h4>
+        <p style="color:#8c7a5a; font-size:11px; margin:0 0 8px;">Perelman · 2003</p>
+        <p style="color:#6b5f4a; font-size:12px; line-height:1.6; margin:0 0 10px;">Major milestone in topology using Ricci flow.</p>
+        <div style="display:flex; gap:4px;">
+          <span style="font-size:10px; background:#f0ebe0; color:#6b5f4a; padding:2px 8px; border-radius:100px;">topology</span>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div style="break-inside:avoid; background:#fff; border:1px solid #e8e4dc; border-radius:10px; padding:18px; margin-bottom:16px; cursor:pointer;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+          <span style="background:#3d6b4f; color:#fff; font-size:10px; padding:2px 8px; border-radius:4px;">Computer Science</span>
+          <span style="font-size:11px; color:#e6a23c;">★★★★</span>
+        </div>
+        <h4 style="color:#2c2416; font-size:14px; margin:0 0 6px; line-height:1.4;">Graph Neural Networks: Methods and Applications</h4>
+        <p style="color:#8c7a5a; font-size:11px; margin:0 0 8px;">Zhou et al. · 2020</p>
+        <p style="color:#6b5f4a; font-size:12px; line-height:1.6; margin:0 0 10px;">Powerful framework for learning on graph-structured data. Survey of major GNN variants.</p>
+        <div style="display:flex; gap:4px;">
+          <span style="font-size:10px; background:#f0ebe0; color:#6b5f4a; padding:2px 8px; border-radius:100px;">GNN</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div style="display:flex; justify-content:center; padding:16px; background:#fff; border-top:1px solid #e8e4dc;">
+      <div style="display:flex; gap:4px; align-items:center;">
+        <span style="padding:6px 12px; border:1px solid #e8e4dc; border-radius:6px; font-size:12px; color:#c4bdaa;">‹</span>
+        <span style="padding:6px 12px; background:#3d6b4f; color:#fff; border-radius:6px; font-size:12px;">1</span>
+        <span style="padding:6px 12px; border:1px solid #e8e4dc; border-radius:6px; font-size:12px; color:#6b5f4a;">2</span>
+        <span style="padding:6px 12px; border:1px solid #e8e4dc; border-radius:6px; font-size:12px; color:#6b5f4a;">3</span>
+        <span style="padding:6px 8px; font-size:12px; color:#8c7a5a;">...</span>
+        <span style="padding:6px 12px; border:1px solid #e8e4dc; border-radius:6px; font-size:12px; color:#6b5f4a;">11</span>
+        <span style="padding:6px 12px; border:1px solid #e8e4dc; border-radius:6px; font-size:12px; color:#6b5f4a;">›</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr style="margin: 28px 0; border: none; border-top: 1px solid #e5e5e5;">
+
+<h3>方案 B — 列表 + 右侧筛选面板</h3>
+<div class="mockup" style="border-radius:12px; overflow:hidden;">
+  <div class="mockup-header">信息密度更高的列表视图</div>
+  <div class="mockup-body" style="padding:0; display:flex; min-height:400px;">
+
+    <!-- Left: Paper list -->
+    <div style="flex:1; background:#fff; border-right:1px solid #e8e4dc;">
+      <div style="padding:16px 20px; border-bottom:1px solid #e8e4dc;">
+        <input placeholder="搜索论文..." style="width:100%; padding:8px 12px; border:1px solid #e8e4dc; border-radius:8px; font-size:13px; background:#faf8f5;">
+      </div>
+      <!-- List items -->
+      <div style="padding:4px 0;">
+        <div style="padding:14px 20px; border-bottom:1px solid #f0ebe0; cursor:pointer; background:#faf8f5;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="flex:1;">
+              <div style="display:flex; gap:6px; align-items:center; margin-bottom:4px;">
+                <span style="background:#3d6b4f; color:#fff; font-size:10px; padding:1px 6px; border-radius:3px;">CS</span>
+                <strong style="color:#2c2416; font-size:13px;">Attention Is All You Need</strong>
+              </div>
+              <span style="font-size:11px; color:#8c7a5a;">Vaswani et al. · 2017</span>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-size:11px; color:#e6a23c;">★★★★★</span>
+              <br><span style="font-size:10px; color:#8c7a5a;">引用 12,345</span>
+            </div>
+          </div>
+        </div>
+        <div style="padding:14px 20px; border-bottom:1px solid #f0ebe0; cursor:pointer;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="display:flex; gap:6px; align-items:center; margin-bottom:4px;">
+                <span style="background:#e6a23c; color:#fff; font-size:10px; padding:1px 6px; border-radius:3px;">Physics</span>
+                <strong style="color:#2c2416; font-size:13px;">Quantum Error Correction: A Review</strong>
+              </div>
+              <span style="font-size:11px; color:#8c7a5a;">Nielsen & Chuang · 2023</span>
+            </div>
+            <span style="font-size:11px; color:#e6a23c;">★★★★</span>
+          </div>
+        </div>
+        <div style="padding:14px 20px; border-bottom:1px solid #f0ebe0; cursor:pointer;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="display:flex; gap:6px; align-items:center; margin-bottom:4px;">
+                <span style="background:#3d6b4f; color:#fff; font-size:10px; padding:1px 6px; border-radius:3px;">CS</span>
+                <strong style="color:#2c2416; font-size:13px;">Deep Residual Learning for Image Recognition</strong>
+              </div>
+              <span style="font-size:11px; color:#8c7a5a;">He et al. · 2016</span>
+            </div>
+            <span style="font-size:11px; color:#e6a23c;">★★★★★</span>
+          </div>
+        </div>
+        <div style="padding:14px 20px; cursor:pointer;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="display:flex; gap:6px; align-items:center; margin-bottom:4px;">
+                <span style="background:#5b8c5a; color:#fff; font-size:10px; padding:1px 6px; border-radius:3px;">Bio</span>
+                <strong style="color:#2c2416; font-size:13px;">CRISPR-Cas9: Mechanisms and Applications</strong>
+              </div>
+              <span style="font-size:11px; color:#8c7a5a;">Doudna & Charpentier · 2020</span>
+            </div>
+            <span style="font-size:11px; color:#e6a23c;">★★★★★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Filter panel -->
+    <div style="width:220px; background:#fff; padding:20px;">
+      <h4 style="margin:0 0 12px; color:#2c2416; font-size:13px;">学科</h4>
+      <div style="display:flex; flex-direction:column; gap:4px; margin-bottom:20px;">
+        <label style="font-size:12px; color:#6b5f4a;"><input type="checkbox" checked> Computer Science (45)</label>
+        <label style="font-size:12px; color:#6b5f4a;"><input type="checkbox" checked> Physics (23)</label>
+        <label style="font-size:12px; color:#6b5f4a;"><input type="checkbox" checked> Biology (18)</label>
+      </div>
+      <h4 style="margin:0 0 8px; color:#2c2416; font-size:13px;">年份</h4>
+      <select style="width:100%; padding:6px; border:1px solid #e8e4dc; border-radius:6px; font-size:12px; color:#6b5f4a;">
+        <option>全部年份</option>
+      </select>
+    </div>
+  </div>
+</div>

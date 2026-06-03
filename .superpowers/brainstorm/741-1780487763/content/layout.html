@@ -1,0 +1,76 @@
+<h2>整体布局方案</h2>
+<p class="subtitle">极简现代风格 — 选一个你喜欢的导航布局方向</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>顶部导航 + 全宽内容</h3>
+      <p>Apple 风格。顶部固定极简导航栏，下方全宽内容区域，最大限度利用空间，视觉清爽通透。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>左侧图标导航 + 宽内容区</h3>
+      <p>Notion 风格。左侧窄图标栏（收起文字），悬停展开，主打内容区开阔感。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>混合布局（顶部主导航 + 页面侧栏）</h3>
+      <p>顶部全局导航（Logo、搜索、头像）+ 各页面内部可选侧栏，结构清晰，适合复杂内容。</p>
+    </div>
+  </div>
+</div>
+
+<hr style="margin: 32px 0; border: none; border-top: 1px solid #e5e5e5;">
+
+<h3>方案对照 — 极简现代基调</h3>
+
+<div class="split">
+  <div class="mockup" style="flex:1;">
+    <div class="mockup-header">A: 顶部导航</div>
+    <div class="mockup-body" style="padding:0;">
+      <div class="mock-nav" style="background:#fff; border-bottom:1px solid #eee; display:flex; justify-content:space-between; padding:12px 24px;">
+        <span style="font-weight:700;">✦ 知识星图</span>
+        <span style="display:flex; gap:24px; color:#888;">
+          <span>星图</span><span>论文</span><span>学科</span><span>统计</span><span>我的</span>
+        </span>
+        <span>🔍</span>
+      </div>
+      <div class="mock-content" style="background:#f8f8f8; min-height:200px;">
+        <div class="placeholder" style="margin:32px;">全宽内容区</div>
+      </div>
+    </div>
+  </div>
+  <div class="mockup" style="flex:1;">
+    <div class="mockup-header">B: 图标侧栏</div>
+    <div class="mockup-body" style="padding:0; display:flex;">
+      <div class="mock-sidebar" style="width:56px; background:#fff; border-right:1px solid #eee; display:flex; flex-direction:column; align-items:center; gap:16px; padding-top:12px;">
+        <span>✦</span><span>🌐</span><span>📄</span><span>📚</span><span>📊</span><span>👤</span>
+      </div>
+      <div class="mock-content" style="flex:1; background:#f8f8f8; min-height:200px;">
+        <div class="placeholder" style="margin:24px;">开阔内容区</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="split" style="margin-top: 16px;">
+  <div class="mockup" style="flex:1;">
+    <div class="mockup-header">C: 混合布局</div>
+    <div class="mockup-body" style="padding:0;">
+      <div class="mock-nav" style="background:#fff; border-bottom:1px solid #eee; padding:12px 24px;">
+        ✦ 知识星图 &nbsp;&nbsp; 星图 &nbsp; 论文 &nbsp; 学科 &nbsp; 统计 &nbsp; 我的
+      </div>
+      <div style="display:flex;">
+        <div class="mock-sidebar" style="width:160px; background:#fafafa; border-right:1px solid #eee; padding:16px;">子导航</div>
+        <div class="mock-content" style="flex:1; background:#f5f5f5; min-height:160px;">
+          <div class="placeholder" style="margin:20px;">内容区</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,132 @@
+[     108ms] [WARNING] [Vue warn]: Failed to resolve component: HomeFilled
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <AppSidebar> 
+  at <ElContainer> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     108ms] [WARNING] [Vue warn]: Failed to resolve component: Document
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <AppSidebar> 
+  at <ElContainer> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     108ms] [WARNING] [Vue warn]: Failed to resolve component: Plus
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <AppSidebar> 
+  at <ElContainer> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     109ms] [WARNING] [Vue warn]: Failed to resolve component: Connection
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <AppSidebar> 
+  at <ElContainer> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     109ms] [WARNING] [Vue warn]: Failed to resolve component: DataAnalysis
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <AppSidebar> 
+  at <ElContainer> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     109ms] [WARNING] [Vue warn]: Failed to resolve component: User
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <AppSidebar> 
+  at <ElContainer> 
+  at <AppLayout> 
+  at <App> @ http://localhost:5173/node_modules/.vite/deps/chunk-R4IPVHRQ.js?v=c6d9733f:2224
+[     216ms] [WARNING] Invalid prop: validation failed for prop "type". Expected one of ["primary", "success", "info", "warning", "danger"], got value "". null at <ElTag>
+at <ElCard>
+at <PaperCard>
+at <ElCol>
+at <ElRow>
+at <PaperSquare>
+at <RouterView>
+at <ElMain>
+at <ElContainer>
+at <ElContainer>
+at <AppLayout>
+at <App> [Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object] @ http://localhost:5173/node_modules/.vite/deps/element-plus.js?v=746303f1:25527
+[     217ms] [WARNING] Invalid prop: custom validator check failed for prop "type". null at <ElTag>
+at <ElCard>
+at <PaperCard>
+at <ElCol>
+at <ElRow>
+at <PaperSquare>
+at <RouterView>
+at <ElMain>
+at <ElContainer>
+at <ElContainer>
+at <AppLayout>
+at <App> [Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object] @ http://localhost:5173/node_modules/.vite/deps/element-plus.js?v=746303f1:25527
+[     222ms] [WARNING] Invalid prop: validation failed for prop "type". Expected one of ["primary", "success", "info", "warning", "danger"], got value "". null at <ElTag>
+at <ElCard>
+at <PaperCard>
+at <ElCol>
+at <ElRow>
+at <PaperSquare>
+at <RouterView>
+at <ElMain>
+at <ElContainer>
+at <ElContainer>
+at <AppLayout>
+at <App> [Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object] @ http://localhost:5173/node_modules/.vite/deps/element-plus.js?v=746303f1:25527
+[     222ms] [WARNING] Invalid prop: custom validator check failed for prop "type". null at <ElTag>
+at <ElCard>
+at <PaperCard>
+at <ElCol>
+at <ElRow>
+at <PaperSquare>
+at <RouterView>
+at <ElMain>
+at <ElContainer>
+at <ElContainer>
+at <AppLayout>
+at <App> [Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object] @ http://localhost:5173/node_modules/.vite/deps/element-plus.js?v=746303f1:25527
+[     234ms] [WARNING] Invalid prop: validation failed for prop "type". Expected one of ["primary", "success", "info", "warning", "danger"], got value "". null at <ElTag>
+at <ElCard>
+at <PaperCard>
+at <ElCol>
+at <ElRow>
+at <PaperSquare>
+at <RouterView>
+at <ElMain>
+at <ElContainer>
+at <ElContainer>
+at <AppLayout>
+at <App> [Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object] @ http://localhost:5173/node_modules/.vite/deps/element-plus.js?v=746303f1:25527
+[     235ms] [WARNING] Invalid prop: custom validator check failed for prop "type". null at <ElTag>
+at <ElCard>
+at <PaperCard>
+at <ElCol>
+at <ElRow>
+at <PaperSquare>
+at <RouterView>
+at <ElMain>
+at <ElContainer>
+at <ElContainer>
+at <AppLayout>
+at <App> [Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object] @ http://localhost:5173/node_modules/.vite/deps/element-plus.js?v=746303f1:25527
+[     246ms] [WARNING] Invalid prop: validation failed for prop "type". Expected one of ["primary", "success", "info", "warning", "danger"], got value "". null at <ElTag>
+at <ElCard>
+at <PaperCard>
+at <ElCol>
+at <ElRow>
+at <PaperSquare>
+at <RouterView>
+at <ElMain>
+at <ElContainer>
+at <ElContainer>
+at <AppLayout>
+at <App> [Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object] @ http://localhost:5173/node_modules/.vite/deps/element-plus.js?v=746303f1:25527
+[     247ms] [WARNING] Invalid prop: custom validator check failed for prop "type". null at <ElTag>
+at <ElCard>
+at <PaperCard>
+at <ElCol>
+at <ElRow>
+at <PaperSquare>
+at <RouterView>
+at <ElMain>
+at <ElContainer>
+at <ElContainer>
+at <AppLayout>
+at <App> [Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object] @ http://localhost:5173/node_modules/.vite/deps/element-plus.js?v=746303f1:25527

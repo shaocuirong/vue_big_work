@@ -1,0 +1,29 @@
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - generic [ref=e5]:
+      - img [ref=e8] [cursor=pointer]
+      - img [ref=e12] [cursor=pointer]
+      - img [ref=e16] [cursor=pointer]
+      - img [ref=e21] [cursor=pointer]
+      - img [ref=e25] [cursor=pointer]
+      - img [ref=e29] [cursor=pointer]
+      - img [ref=e33] [cursor=pointer]
+  - main [ref=e37]:
+    - generic [ref=e39]:
+      - heading "知识星图" [level=1] [ref=e40]
+      - paragraph [ref=e41]: 欢迎回来
+      - generic [ref=e42]:
+        - generic [ref=e43]:
+          - generic [ref=e44]: "*邮箱"
+          - textbox "*邮箱" [ref=e48]:
+            - /placeholder: 请输入邮箱
+        - generic [ref=e49]:
+          - generic [ref=e50]: "*密码"
+          - textbox "*密码" [ref=e54]:
+            - /placeholder: 请输入密码
+        - button "登 录" [ref=e57] [cursor=pointer]:
+          - generic [ref=e58]: 登 录
+      - paragraph [ref=e59]:
+        - text: 还没有账号？
+        - link "立即注册" [ref=e60] [cursor=pointer]:
+          - /url: /register
