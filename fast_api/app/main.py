@@ -6,7 +6,7 @@ from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from .database import engine, Base, SessionLocal
 from .routers import papers, stats, knowledge, personal, auth, graph
 from .services.ws_manager import manager
-from .services.paper_generator import generate_and_broadcast
+from .services.arxiv_scraper import generate_and_broadcast
 
 scheduler = AsyncIOScheduler()
 
@@ -16,7 +16,7 @@ async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
     scheduler.add_job(
         lambda: generate_and_broadcast(SessionLocal()),
-        'interval', seconds=30, id='paper_generator'
+        'interval', seconds=300, id='paper_generator'
     )
     scheduler.start()
     yield
