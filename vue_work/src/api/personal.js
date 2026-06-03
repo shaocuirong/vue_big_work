@@ -32,6 +32,10 @@ export function updateNote(id, content) {
   return request.put(`/personal/notes/${id}`, { content })
 }
 
+export function updateBookmark(id, data) {
+  return request.put(`/personal/bookmarks/${id}`, data)
+}
+
 export function deleteNote(id) {
   return request.delete(`/personal/notes/${id}`)
 }
