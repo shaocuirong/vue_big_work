@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, DateTime, Enum as SAEnum, ForeignKey, func
+from sqlalchemy import Column, Integer, DateTime, Enum as SAEnum, ForeignKey, func, UniqueConstraint, CheckConstraint
 from ..database import Base
 
 MASTERY_LEVELS = ['unread', 'reading', 'understanding', 'mastered', 'applied']
@@ -6,6 +6,10 @@ MASTERY_LEVELS = ['unread', 'reading', 'understanding', 'mastered', 'applied']
 
 class Bookmark(Base):
     __tablename__ = 'bookmarks'
+    __table_args__ = (
+        UniqueConstraint('paper_id', 'user_id', name='uq_bookmark_paper_user'),
+        CheckConstraint('progress >= 0 AND progress <= 100', name='ck_bookmark_progress_range'),
+    )
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     paper_id = Column(Integer, ForeignKey('papers.id', ondelete='CASCADE'), nullable=False)

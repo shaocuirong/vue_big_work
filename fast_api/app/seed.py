@@ -102,9 +102,13 @@ CONCEPT_DATA = {
 
 
 def seed():
-    Base.metadata.drop_all(bind=engine)
     Base.metadata.create_all(bind=engine)
     db: Session = SessionLocal()
+
+    if db.query(Paper).count() > 0:
+        print('Database already seeded. Skipping.')
+        db.close()
+        return
 
     # Create a test user
     user = User(username='demo', email='demo@example.com', password_hash='hashed_demo_password')
@@ -129,20 +133,23 @@ def seed():
                     rel_type = random.choice(['prerequisite', 'related', 'derived_from'])
                     db.add(ConceptRelation(source_id=nodes[i].id, target_id=nodes[j].id, relation_type=rel_type))
 
+    # Resolve paper IDs by querying titles to avoid hardcoded IDs
+    paper_lookup = {p.title: p.id for p in db.query(Paper).all()}
+
     # Create bookmarks for the test user
-    db.add(Bookmark(paper_id=1, user_id=user.id, mastery_level='mastered', progress=100))
-    db.add(Bookmark(paper_id=2, user_id=user.id, mastery_level='reading', progress=40))
-    db.add(ReadingNote(paper_id=1, content="Transformer architecture is fundamentally changing NLP and beyond. The self-attention mechanism is elegant and efficient."))
-    db.add(ReadingNote(paper_id=2, content="ResNet's skip connections solved the vanishing gradient problem in very deep networks."))
+    db.add(Bookmark(paper_id=paper_lookup['Attention Is All You Need'], user_id=user.id, mastery_level='mastered', progress=100))
+    db.add(Bookmark(paper_id=paper_lookup['Deep Residual Learning for Image Recognition'], user_id=user.id, mastery_level='reading', progress=40))
+    db.add(ReadingNote(paper_id=paper_lookup['Attention Is All You Need'], content="Transformer architecture is fundamentally changing NLP and beyond. The self-attention mechanism is elegant and efficient."))
+    db.add(ReadingNote(paper_id=paper_lookup['Deep Residual Learning for Image Recognition'], content="ResNet's skip connections solved the vanishing gradient problem in very deep networks."))
 
     seeded_username = user.username  # capture before commit expires attributes
 
     # Create some paper relations
     paper_relations = [
-        (1, 2, 'citation', 3),
-        (1, 3, 'shared_keywords', 2),
-        (2, 4, 'shared_keywords', 1),
-        (3, 5, 'citation', 2),
+        (paper_lookup['Attention Is All You Need'], paper_lookup['Deep Residual Learning for Image Recognition'], 'citation', 3),
+        (paper_lookup['Attention Is All You Need'], paper_lookup['Quantum Error Correction: A Comprehensive Review'], 'shared_keywords', 2),
+        (paper_lookup['Deep Residual Learning for Image Recognition'], paper_lookup['CRISPR-Cas9: Mechanisms and Applications'], 'shared_keywords', 1),
+        (paper_lookup['Quantum Error Correction: A Comprehensive Review'], paper_lookup['Graph Neural Networks: A Review of Methods and Applications'], 'citation', 2),
     ]
     for src, tgt, rel_type, strength in paper_relations:
         db.add(PaperRelation(source_paper_id=src, target_paper_id=tgt, relation_type=rel_type, strength=strength))
